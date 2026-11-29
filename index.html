@@ -1,0 +1,2019 @@
+<!DOCTYPE html>
+<html lang="ru" data-theme="light">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Алгоритмы и Блок-схемы | ДИМ Информатика</title>
+<style>
+/* ===== CSS VARIABLES ===== */
+:root {
+  --bg: #f0f4ff;
+  --bg2: #ffffff;
+  --bg3: #e8eeff;
+  --card: #ffffff;
+  --border: #d0d8f0;
+  --text: #1a1f36;
+  --text2: #4a5280;
+  --text3: #7a85b0;
+  --accent: #4f63d2;
+  --accent2: #6c7fe8;
+  --accent-light: #eef0ff;
+  --success: #22c55e;
+  --success-light: #dcfce7;
+  --danger: #ef4444;
+  --danger-light: #fee2e2;
+  --warning: #f59e0b;
+  --warning-light: #fef3c7;
+  --info: #3b82f6;
+  --info-light: #dbeafe;
+  --shadow: 0 2px 12px rgba(79,99,210,0.08);
+  --shadow2: 0 4px 24px rgba(79,99,210,0.14);
+  --radius: 12px;
+  --radius2: 8px;
+  --transition: 0.22s ease;
+}
+[data-theme="dark"] {
+  --bg: #0f1123;
+  --bg2: #161830;
+  --bg3: #1e2040;
+  --card: #1e2040;
+  --border: #2e3260;
+  --text: #e8ecff;
+  --text2: #9ba4cc;
+  --text3: #5a6490;
+  --accent: #7b8ef5;
+  --accent2: #9daafa;
+  --accent-light: #252a55;
+  --success: #34d399;
+  --success-light: #064e3b;
+  --danger: #f87171;
+  --danger-light: #450a0a;
+  --warning: #fbbf24;
+  --warning-light: #451a03;
+  --info: #60a5fa;
+  --info-light: #1e3a5f;
+  --shadow: 0 2px 12px rgba(0,0,0,0.3);
+  --shadow2: 0 4px 24px rgba(0,0,0,0.4);
+}
+
+/* ===== RESET & BASE ===== */
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0;}
+html{scroll-behavior:smooth;}
+body{
+  font-family:'Segoe UI',system-ui,-apple-system,sans-serif;
+  background:var(--bg);color:var(--text);
+  line-height:1.6;min-height:100vh;
+  transition:background var(--transition),color var(--transition);
+}
+a{color:var(--accent);text-decoration:none;}
+a:hover{text-decoration:underline;}
+img{max-width:100%;}
+ul,ol{padding-left:1.5rem;}
+li{margin-bottom:0.3rem;}
+
+/* ===== NAVBAR ===== */
+.navbar{
+  position:sticky;top:0;z-index:100;
+  background:var(--bg2);border-bottom:1.5px solid var(--border);
+  box-shadow:var(--shadow);
+  display:flex;align-items:center;gap:0;
+  padding:0 1.5rem;height:62px;
+}
+.navbar-brand{
+  font-size:1.1rem;font-weight:700;color:var(--accent);
+  display:flex;align-items:center;gap:0.5rem;
+  margin-right:1.5rem;white-space:nowrap;flex-shrink:0;
+}
+.navbar-brand svg{width:28px;height:28px;}
+.nav-links{
+  display:flex;align-items:center;gap:0.2rem;flex:1;overflow-x:auto;
+}
+.nav-link{
+  display:flex;align-items:center;gap:0.4rem;
+  padding:0.45rem 0.85rem;border-radius:var(--radius2);
+  font-size:0.9rem;font-weight:500;color:var(--text2);
+  cursor:pointer;white-space:nowrap;border:none;background:transparent;
+  transition:background var(--transition),color var(--transition);
+}
+.nav-link:hover{background:var(--accent-light);color:var(--accent);}
+.nav-link.active{background:var(--accent);color:#fff;}
+.nav-link svg{width:16px;height:16px;flex-shrink:0;}
+.theme-btn{
+  margin-left:auto;padding:0.45rem;border-radius:var(--radius2);
+  border:1.5px solid var(--border);background:var(--bg3);
+  cursor:pointer;color:var(--text2);display:flex;align-items:center;
+  transition:all var(--transition);flex-shrink:0;
+}
+.theme-btn:hover{background:var(--accent-light);color:var(--accent);border-color:var(--accent);}
+.theme-btn svg{width:18px;height:18px;}
+
+/* ===== MAIN LAYOUT ===== */
+.main{max-width:960px;margin:0 auto;padding:2rem 1.2rem 4rem;}
+.section{display:none;}
+.section.active{display:block;}
+
+/* ===== HERO ===== */
+.hero{
+  text-align:center;padding:2.5rem 1rem 2rem;
+  background:linear-gradient(135deg,var(--accent) 0%,var(--accent2) 100%);
+  border-radius:var(--radius);color:#fff;margin-bottom:2rem;
+  position:relative;overflow:hidden;
+}
+.hero::before{
+  content:'';position:absolute;top:-40px;right:-40px;
+  width:200px;height:200px;border-radius:50%;
+  background:rgba(255,255,255,0.08);
+}
+.hero::after{
+  content:'';position:absolute;bottom:-30px;left:-30px;
+  width:150px;height:150px;border-radius:50%;
+  background:rgba(255,255,255,0.06);
+}
+.hero h1{font-size:2rem;font-weight:800;margin-bottom:0.5rem;position:relative;}
+.hero p{font-size:1.05rem;opacity:0.9;position:relative;}
+.hero .badges{display:flex;gap:0.5rem;justify-content:center;flex-wrap:wrap;margin-top:1rem;position:relative;}
+.badge{
+  display:inline-flex;align-items:center;gap:0.3rem;
+  padding:0.3rem 0.75rem;border-radius:50px;
+  font-size:0.8rem;font-weight:600;
+  background:rgba(255,255,255,0.18);color:#fff;border:1px solid rgba(255,255,255,0.3);
+}
+
+/* ===== CARDS ===== */
+.card{
+  background:var(--card);border:1.5px solid var(--border);
+  border-radius:var(--radius);padding:1.5rem;
+  box-shadow:var(--shadow);margin-bottom:1.2rem;
+  transition:box-shadow var(--transition),border-color var(--transition);
+}
+.card:hover{box-shadow:var(--shadow2);}
+.card-title{
+  font-size:1.1rem;font-weight:700;color:var(--text);
+  display:flex;align-items:center;gap:0.5rem;margin-bottom:1rem;
+}
+.card-title svg{width:20px;height:20px;color:var(--accent);}
+
+/* ===== SECTION HEADERS ===== */
+.section-header{margin-bottom:1.5rem;}
+.section-title{
+  font-size:1.6rem;font-weight:800;color:var(--text);
+  display:flex;align-items:center;gap:0.6rem;
+}
+.section-title svg{width:28px;height:28px;color:var(--accent);}
+.section-sub{color:var(--text2);margin-top:0.3rem;font-size:0.95rem;}
+
+/* ===== THEORY STYLES ===== */
+.prop-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:1rem;margin-bottom:1.5rem;}
+.prop-card{
+  background:var(--card);border:1.5px solid var(--border);
+  border-radius:var(--radius);padding:1.2rem;
+  border-top:3px solid var(--accent);
+  box-shadow:var(--shadow);
+}
+.prop-card .prop-icon{font-size:1.8rem;margin-bottom:0.5rem;}
+.prop-card h4{font-size:1rem;font-weight:700;color:var(--text);margin-bottom:0.3rem;}
+.prop-card p{font-size:0.88rem;color:var(--text2);}
+.prop-card .violation{
+  margin-top:0.5rem;padding:0.4rem 0.6rem;
+  background:var(--danger-light);border-radius:6px;
+  font-size:0.8rem;color:var(--danger);border-left:3px solid var(--danger);
+}
+.algo-types{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:1rem;}
+.algo-type-card{
+  background:var(--card);border:1.5px solid var(--border);
+  border-radius:var(--radius);padding:1.3rem;box-shadow:var(--shadow);
+}
+.algo-type-card h4{font-weight:700;color:var(--accent);margin-bottom:0.5rem;font-size:1rem;}
+.algo-type-card p{font-size:0.88rem;color:var(--text2);}
+.code-block{
+  background:var(--bg3);border:1px solid var(--border);
+  border-radius:var(--radius2);padding:0.8rem 1rem;
+  font-family:'Cascadia Code','Consolas',monospace;font-size:0.88rem;
+  color:var(--text);margin:0.5rem 0;line-height:1.8;
+}
+.highlight{background:var(--accent-light);padding:0.1rem 0.3rem;border-radius:4px;color:var(--accent);font-weight:600;}
+.info-box{
+  padding:0.8rem 1rem;border-radius:var(--radius2);
+  display:flex;gap:0.6rem;margin:0.8rem 0;font-size:0.9rem;
+}
+.info-box.info{background:var(--info-light);border-left:3px solid var(--info);color:var(--text);}
+.info-box.warning{background:var(--warning-light);border-left:3px solid var(--warning);color:var(--text);}
+.info-box.success{background:var(--success-light);border-left:3px solid var(--success);color:var(--text);}
+.info-box svg{width:18px;height:18px;flex-shrink:0;margin-top:1px;}
+.info-box.info svg{color:var(--info);}
+.info-box.warning svg{color:var(--warning);}
+.info-box.success svg{color:var(--success);}
+
+/* ===== FLOWCHART SYMBOLS TABLE ===== */
+.symbols-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(170px,1fr));gap:1rem;margin-bottom:1.5rem;}
+.symbol-card{
+  background:var(--card);border:1.5px solid var(--border);
+  border-radius:var(--radius);padding:1rem;text-align:center;
+  box-shadow:var(--shadow);
+}
+.symbol-card svg{width:80px;height:50px;margin:0 auto 0.5rem;}
+.symbol-card .sym-name{font-weight:700;font-size:0.9rem;color:var(--text);margin-bottom:0.2rem;}
+.symbol-card .sym-desc{font-size:0.8rem;color:var(--text2);}
+
+/* ===== INTERACTIVE FLOWCHART ===== */
+.fc-container{
+  display:grid;grid-template-columns:1fr 300px;gap:1.2rem;
+  align-items:start;
+}
+@media(max-width:700px){.fc-container{grid-template-columns:1fr;}}
+.fc-svg-wrap{
+  background:var(--bg3);border:1.5px solid var(--border);
+  border-radius:var(--radius);padding:1rem;
+  display:flex;justify-content:center;align-items:flex-start;
+  min-height:420px;overflow:auto;
+}
+.fc-svg-wrap svg{width:200px;}
+.fc-controls{display:flex;flex-direction:column;gap:0.8rem;}
+.fc-select{
+  width:100%;padding:0.55rem 0.8rem;border-radius:var(--radius2);
+  border:1.5px solid var(--border);background:var(--bg2);
+  color:var(--text);font-size:0.9rem;cursor:pointer;
+  transition:border-color var(--transition);
+}
+.fc-select:focus{outline:none;border-color:var(--accent);}
+.btn{
+  display:inline-flex;align-items:center;justify-content:center;gap:0.4rem;
+  padding:0.55rem 1rem;border-radius:var(--radius2);
+  border:none;cursor:pointer;font-size:0.88rem;font-weight:600;
+  transition:all var(--transition);
+}
+.btn-primary{background:var(--accent);color:#fff;}
+.btn-primary:hover{background:var(--accent2);}
+.btn-secondary{background:var(--bg3);color:var(--text2);border:1.5px solid var(--border);}
+.btn-secondary:hover{background:var(--accent-light);color:var(--accent);border-color:var(--accent);}
+.btn-success{background:var(--success);color:#fff;}
+.btn-success:hover{filter:brightness(0.9);}
+.btn-danger{background:var(--danger);color:#fff;}
+.btn-danger:hover{filter:brightness(0.9);}
+.btn-sm{padding:0.35rem 0.7rem;font-size:0.82rem;}
+.btn-block{width:100%;}
+.btn-row{display:flex;gap:0.5rem;flex-wrap:wrap;}
+.trace-table-wrap{overflow-x:auto;}
+.trace-table{
+  width:100%;border-collapse:collapse;font-size:0.85rem;
+}
+.trace-table th{
+  background:var(--accent);color:#fff;
+  padding:0.5rem 0.6rem;text-align:left;white-space:nowrap;
+}
+.trace-table td{
+  padding:0.45rem 0.6rem;border-bottom:1px solid var(--border);
+  color:var(--text);transition:background var(--transition);
+}
+.trace-table tr:last-child td{background:var(--accent-light);font-weight:700;}
+.trace-table tr.current-row td{background:var(--warning-light);}
+.output-box{
+  background:var(--bg3);border:1.5px solid var(--border);
+  border-radius:var(--radius2);padding:0.7rem 1rem;
+  font-family:monospace;font-size:0.9rem;min-height:40px;
+  color:var(--text);
+}
+.step-label{
+  font-size:0.82rem;color:var(--text3);text-align:center;
+  padding:0.3rem;background:var(--bg3);border-radius:6px;
+}
+/* SVG flowchart node styling */
+.fc-node{transition:fill 0.3s,stroke 0.3s;}
+.fc-node.active{fill:#fef08a;stroke:#f59e0b;stroke-width:3;}
+[data-theme="dark"] .fc-node.active{fill:#451a03;stroke:#fbbf24;}
+
+/* ===== PREDICT MODE ===== */
+.predict-box{
+  background:var(--warning-light);border:1.5px solid var(--warning);
+  border-radius:var(--radius2);padding:0.8rem 1rem;
+  margin-top:0.6rem;display:none;
+}
+.predict-box.show{display:block;}
+.predict-input{
+  width:100%;padding:0.45rem 0.7rem;border-radius:var(--radius2);
+  border:1.5px solid var(--border);background:var(--bg2);
+  color:var(--text);font-size:0.95rem;margin:0.4rem 0;
+}
+.predict-feedback{font-size:0.85rem;margin-top:0.3rem;font-weight:600;}
+.predict-feedback.ok{color:var(--success);}
+.predict-feedback.wrong{color:var(--danger);}
+
+/* ===== TEST STYLES ===== */
+.test-progress-bar{
+  height:8px;background:var(--bg3);border-radius:50px;
+  margin-bottom:1.2rem;overflow:hidden;border:1px solid var(--border);
+}
+.test-progress-fill{
+  height:100%;background:linear-gradient(90deg,var(--accent),var(--accent2));
+  border-radius:50px;transition:width 0.5s ease;
+}
+.test-status-row{
+  display:flex;justify-content:space-between;align-items:center;
+  margin-bottom:0.8rem;font-size:0.88rem;color:var(--text2);
+}
+.q-number{font-weight:700;color:var(--accent);}
+.q-text{font-size:1rem;font-weight:600;color:var(--text);margin-bottom:1rem;line-height:1.5;}
+.q-options{display:flex;flex-direction:column;gap:0.5rem;}
+.q-option{
+  display:flex;align-items:flex-start;gap:0.6rem;
+  padding:0.65rem 0.9rem;border-radius:var(--radius2);
+  border:1.5px solid var(--border);cursor:pointer;
+  transition:all var(--transition);font-size:0.9rem;color:var(--text);
+  background:var(--bg2);
+}
+.q-option:hover{border-color:var(--accent);background:var(--accent-light);}
+.q-option.selected{border-color:var(--accent);background:var(--accent-light);color:var(--accent);font-weight:600;}
+.q-option.correct{border-color:var(--success);background:var(--success-light);color:var(--text);}
+.q-option.wrong{border-color:var(--danger);background:var(--danger-light);color:var(--text);}
+.q-option input[type="radio"]{accent-color:var(--accent);flex-shrink:0;margin-top:3px;}
+.q-num-input{
+  padding:0.55rem 0.8rem;border-radius:var(--radius2);
+  border:1.5px solid var(--border);background:var(--bg2);
+  color:var(--text);font-size:1.1rem;width:140px;
+  transition:border-color var(--transition);
+}
+.q-num-input:focus{outline:none;border-color:var(--accent);}
+.q-num-input.correct{border-color:var(--success);background:var(--success-light);}
+.q-num-input.wrong{border-color:var(--danger);background:var(--danger-light);}
+.explanation-box{
+  background:var(--info-light);border:1.5px solid var(--info);
+  border-radius:var(--radius2);padding:1rem 1.1rem;
+  margin-top:1rem;font-size:0.88rem;color:var(--text);display:none;
+}
+.explanation-box.show{display:block;}
+.explanation-box strong{color:var(--info);display:block;margin-bottom:0.3rem;}
+.explanation-steps{margin-top:0.5rem;padding-left:1.2rem;}
+.explanation-steps li{margin-bottom:0.25rem;}
+.score-display{
+  text-align:center;padding:2rem;
+  background:linear-gradient(135deg,var(--accent),var(--accent2));
+  border-radius:var(--radius);color:#fff;margin-bottom:1.5rem;
+}
+.score-num{font-size:3.5rem;font-weight:900;line-height:1;}
+.score-label{font-size:1.1rem;opacity:0.9;margin-top:0.3rem;}
+.score-grade{
+  display:inline-block;padding:0.4rem 1.2rem;border-radius:50px;
+  font-weight:700;font-size:1rem;margin-top:0.8rem;
+  background:rgba(255,255,255,0.2);border:2px solid rgba(255,255,255,0.4);
+}
+.review-list{display:flex;flex-direction:column;gap:0.8rem;}
+.review-item{
+  padding:0.8rem 1rem;border-radius:var(--radius2);
+  border:1.5px solid var(--border);font-size:0.88rem;
+  display:flex;align-items:flex-start;gap:0.6rem;
+}
+.review-item.ok{border-color:var(--success);background:var(--success-light);}
+.review-item.fail{border-color:var(--danger);background:var(--danger-light);}
+.review-icon{font-size:1.1rem;flex-shrink:0;}
+.topic-recs{
+  background:var(--warning-light);border:1.5px solid var(--warning);
+  border-radius:var(--radius2);padding:1rem;margin-top:1rem;
+}
+.topic-recs h4{font-weight:700;color:var(--warning);margin-bottom:0.5rem;}
+.topic-recs ul{font-size:0.88rem;color:var(--text);}
+
+/* ===== TABS ===== */
+.tabs{display:flex;gap:0.3rem;border-bottom:2px solid var(--border);margin-bottom:1.2rem;overflow-x:auto;}
+.tab{
+  padding:0.5rem 1rem;cursor:pointer;font-size:0.9rem;font-weight:600;
+  color:var(--text2);border-bottom:2px solid transparent;margin-bottom:-2px;
+  white-space:nowrap;transition:all var(--transition);
+}
+.tab:hover{color:var(--accent);}
+.tab.active{color:var(--accent);border-bottom-color:var(--accent);}
+.tab-content{display:none;}
+.tab-content.active{display:block;}
+
+/* ===== MISC ===== */
+.divider{height:1px;background:var(--border);margin:1.2rem 0;}
+.tag{
+  display:inline-block;padding:0.15rem 0.5rem;border-radius:50px;
+  font-size:0.75rem;font-weight:600;background:var(--accent-light);color:var(--accent);
+  border:1px solid var(--accent);
+}
+.flex{display:flex;gap:0.6rem;flex-wrap:wrap;align-items:center;}
+.mt1{margin-top:0.5rem;}.mt2{margin-top:1rem;}.mb1{margin-bottom:0.5rem;}.mb2{margin-bottom:1rem;}
+table.syms-table{width:100%;border-collapse:collapse;font-size:0.88rem;}
+table.syms-table th{background:var(--accent);color:#fff;padding:0.5rem 0.8rem;text-align:left;}
+table.syms-table td{padding:0.5rem 0.8rem;border-bottom:1px solid var(--border);color:var(--text);}
+table.syms-table tr:nth-child(even) td{background:var(--bg3);}
+.arrow-wrap{text-align:center;padding:0.3rem;color:var(--accent);font-size:1.3rem;}
+
+/* ===== RESPONSIVE ===== */
+@media(max-width:640px){
+  .navbar{padding:0 0.8rem;}
+  .navbar-brand{font-size:0.95rem;margin-right:0.8rem;}
+  .nav-link{padding:0.4rem 0.6rem;font-size:0.82rem;}
+  .hero h1{font-size:1.4rem;}
+  .main{padding:1rem 0.7rem 3rem;}
+  .prop-grid,.algo-types{grid-template-columns:1fr;}
+  .symbols-grid{grid-template-columns:repeat(2,1fr);}
+  .fc-container{grid-template-columns:1fr;}
+  .section-title{font-size:1.3rem;}
+}
+</style>
+</head>
+<body>
+
+<!-- ===== NAVBAR ===== -->
+<nav class="navbar">
+  <div class="navbar-brand">
+    <svg viewBox="0 0 28 28" fill="none">
+      <rect x="1" y="1" width="26" height="26" rx="6" fill="currentColor" opacity="0.12"/>
+      <path d="M5 14h4M19 14h4M14 5v4M14 19v4" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+      <rect x="9" y="9" width="10" height="10" rx="2" fill="currentColor" opacity="0.5"/>
+      <rect x="11" y="11" width="6" height="6" rx="1" fill="currentColor"/>
+    </svg>
+    <span>ДИМ Алгоритмы</span>
+  </div>
+  <div class="nav-links">
+    <button class="nav-link active" onclick="showSection('theory',this)">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2L2 7l10 5 10-5-10-5zM2 17l10 5 10-5M2 12l10 5 10-5"/></svg>
+      Теория
+    </button>
+    <button class="nav-link" onclick="showSection('flowcharts',this)">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="6" height="4" rx="1"/><polygon points="12,8 20,8 16,14"/><rect x="2" y="17" width="6" height="4" rx="1"/><rect x="16" y="17" width="6" height="4" rx="1"/><line x1="6" y1="7" x2="6" y2="19"/><line x1="12" y1="11" x2="12" y2="19"/><line x1="12" y1="19" x2="19" y2="19"/></svg>
+      Блок-схемы
+    </button>
+    <button class="nav-link" onclick="showSection('practice',this)">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M13 2H6a2 2 0 00-2 2v16a2 2 0 002 2h12a2 2 0 002-2V9z"/><polyline points="13 2 13 9 20 9"/><line x1="8" y1="13" x2="16" y2="13"/><line x1="8" y1="17" x2="16" y2="17"/></svg>
+      Практикум
+    </button>
+    <button class="nav-link" onclick="showSection('tests',this)">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 11l3 3L22 4"/><path d="M21 12v7a2 2 0 01-2 2H5a2 2 0 01-2-2V5a2 2 0 012-2h11"/></svg>
+      Тесты ДИМ
+    </button>
+  </div>
+  <button class="theme-btn" onclick="toggleTheme()" title="Сменить тему">
+    <svg id="theme-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="5"/><path d="M12 1v2M12 21v2M4.22 4.22l1.42 1.42M18.36 18.36l1.42 1.42M1 12h2M21 12h2M4.22 19.78l1.42-1.42M18.36 5.64l1.42-1.42"/></svg>
+  </button>
+</nav>
+
+<!-- ===== MAIN ===== -->
+<div class="main">
+
+<!-- =============================== THEORY SECTION =============================== -->
+<div id="section-theory" class="section active">
+  <div class="hero">
+    <h1>🧠 Алгоритмы и Блок-схемы</h1>
+    <p>Теоретическая база и практические навыки для экзамена ДИМ по информатике</p>
+    <div class="badges">
+      <span class="badge">📘 10–11 класс</span>
+      <span class="badge">🎯 Формат ДИМ / ГЭЦ</span>
+      <span class="badge">🇷🇺 На русском</span>
+    </div>
+  </div>
+
+  <!-- CONCEPT -->
+  <div class="card">
+    <div class="card-title">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="M12 8v4M12 16h.01"/></svg>
+      1. Понятие алгоритма
+    </div>
+    <p><strong>Алгоритм</strong> — это конечная последовательность точно определённых инструкций (команд, шагов), выполнение которых приводит к решению поставленной задачи за конечное число шагов.</p>
+    <div class="info-box info mt2">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="M12 16v-4M12 8h.01"/></svg>
+      <div>Слово «алгоритм» произошло от имени средневекового учёного <strong>Мухаммада аль-Хорезми</strong> (IX век), разработавшего правила арифметических вычислений.</div>
+    </div>
+    <div class="divider"></div>
+    <h4 class="mb1">📌 Примеры алгоритмов из жизни:</h4>
+    <div class="prop-grid" style="grid-template-columns:repeat(auto-fill,minmax(190px,1fr));">
+      <div class="prop-card" style="border-top-color:var(--success)">
+        <div class="prop-icon">🍳</div>
+        <h4>Рецепт приготовления</h4>
+        <p>Шаги рецепта: взять продукты → нарезать → смешать → готовить N минут → подать.</p>
+      </div>
+      <div class="prop-card" style="border-top-color:var(--info)">
+        <div class="prop-icon">➗</div>
+        <h4>Деление в столбик</h4>
+        <p>Правило деления многозначных чисел — чёткая последовательность математических шагов.</p>
+      </div>
+      <div class="prop-card" style="border-top-color:var(--warning)">
+        <div class="prop-icon">📱</div>
+        <h4>Программа на телефоне</h4>
+        <p>Инструкции для процессора: получить ввод → обработать → отобразить результат.</p>
+      </div>
+      <div class="prop-card" style="border-top-color:var(--accent)">
+        <div class="prop-icon">📐</div>
+        <h4>НОД (Алгоритм Евклида)</h4>
+        <p>Нахождение наибольшего общего делителя двух чисел путём повторного деления с остатком.</p>
+      </div>
+    </div>
+    <div class="divider"></div>
+    <h4 class="mb1">📋 Способы записи алгоритмов:</h4>
+    <div class="flex mt1">
+      <span class="tag">Словесный</span>
+      <span class="tag">Блок-схема (графический)</span>
+      <span class="tag">Псевдокод</span>
+      <span class="tag">Программный код</span>
+    </div>
+    <p class="mt2" style="color:var(--text2);font-size:0.9rem;">На экзамене ДИМ чаще всего используются <strong>блок-схемы</strong> и <strong>словесно-математическая запись</strong> (условные обозначения переменных и выражений).</p>
+  </div>
+
+  <!-- PROPERTIES -->
+  <div class="card">
+    <div class="card-title">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+      2. Свойства алгоритма
+    </div>
+    <p class="mb2">Любой правильный алгоритм должен обладать следующими <strong>четырьмя основными свойствами</strong>:</p>
+    <div class="prop-grid">
+      <div class="prop-card" style="border-top-color:#6366f1">
+        <div class="prop-icon">📏</div>
+        <h4>Дискретность</h4>
+        <p>Алгоритм состоит из отдельных, чётко разграниченных шагов (команд). Каждый следующий шаг начинается только после завершения предыдущего.</p>
+        <div class="violation">⚠ Нарушение: «Делай всё сразу» — невозможно определить порядок действий.</div>
+      </div>
+      <div class="prop-card" style="border-top-color:#0ea5e9">
+        <div class="prop-icon">🎯</div>
+        <h4>Определённость (детерминированность)</h4>
+        <p>Каждая команда должна быть точной и однозначной. Не должно быть двусмысленности в интерпретации шагов.</p>
+        <div class="violation">⚠ Нарушение: «Нагрейте немного» — «немного» неоднозначно для разных исполнителей.</div>
+      </div>
+      <div class="prop-card" style="border-top-color:#10b981">
+        <div class="prop-icon">👥</div>
+        <h4>Массовость</h4>
+        <p>Алгоритм должен быть применим к целому классу однотипных задач, а не только к одному конкретному случаю.</p>
+        <div class="violation">⚠ Нарушение: Алгоритм нахождения корня работает только для x²=4, а не для всех уравнений ax²+bx+c=0.</div>
+      </div>
+      <div class="prop-card" style="border-top-color:#f59e0b">
+        <div class="prop-icon">✅</div>
+        <h4>Результативность (конечность)</h4>
+        <p>Алгоритм должен завершаться за конечное число шагов и выдавать результат (или сообщение об отсутствии решения).</p>
+        <div class="violation">⚠ Нарушение: Бесконечный цикл — программа никогда не завершается и не выдаёт ответ.</div>
+      </div>
+    </div>
+    <div class="info-box warning mt1">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M10.29 3.86L1.82 18a2 2 0 001.71 3h16.94a2 2 0 001.71-3L13.71 3.86a2 2 0 00-3.42 0z"/><line x1="12" y1="9" x2="12" y2="13"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg>
+      <div>На экзамене ДИМ часто спрашивают: «Какое свойство нарушено?» — запомните, что означает нарушение каждого свойства!</div>
+    </div>
+  </div>
+
+  <!-- TYPES -->
+  <div class="card">
+    <div class="card-title">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="22 12 18 12 15 21 9 3 6 12 2 12"/></svg>
+      3. Виды алгоритмов
+    </div>
+    <div class="tabs">
+      <div class="tab active" onclick="switchTab(this,'linear-tab')">📏 Линейный</div>
+      <div class="tab" onclick="switchTab(this,'branch-tab')">🔀 Разветвляющийся</div>
+      <div class="tab" onclick="switchTab(this,'loop-tab')">🔄 Циклический</div>
+    </div>
+
+    <div id="linear-tab" class="tab-content active">
+      <h4 style="color:var(--success);margin-bottom:0.6rem;">Линейный алгоритм</h4>
+      <p>Команды выполняются <strong>строго последовательно</strong>, одна за другой, без пропусков и повторений. Порядок выполнения совпадает с порядком записи.</p>
+      <div class="info-box success mt2">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 11.08V12a10 10 0 11-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/></svg>
+        <div>Пример: вычисление площади прямоугольника<br><code>Ввести a, b → S := a * b → Вывести S</code></div>
+      </div>
+      <div class="code-block mt2">
+1. Ввести длину a и ширину b<br>
+2. Вычислить S := a × b<br>
+3. Вывести S
+      </div>
+      <p class="mt2" style="font-size:0.9rem;color:var(--text2);">В блок-схеме: все блоки соединены стрелками сверху вниз без ветвлений.</p>
+    </div>
+
+    <div id="branch-tab" class="tab-content">
+      <h4 style="color:var(--accent);margin-bottom:0.6rem;">Разветвляющийся алгоритм (ветвление)</h4>
+      <p>В зависимости от выполнения условия, алгоритм выполняет <strong>разные ветви</strong> команд. Существует две формы:</p>
+      <div class="algo-types mt2">
+        <div class="algo-type-card">
+          <h4>🔵 Полное ветвление (если–то–иначе)</h4>
+          <p>Выполняется либо ветвь «Да», либо ветвь «Нет». Обе ветви ведут к результату.</p>
+          <div class="code-block mt1">
+<strong>ЕСЛИ</strong> условие <strong>ТО</strong><br>
+  &nbsp;&nbsp;действие_1<br>
+<strong>ИНАЧЕ</strong><br>
+  &nbsp;&nbsp;действие_2<br>
+<strong>КОНЕЦ ЕСЛИ</strong>
+          </div>
+          <p style="font-size:0.82rem;color:var(--text2);">Пример: если a > b, то max := a, иначе max := b</p>
+        </div>
+        <div class="algo-type-card">
+          <h4>🟡 Неполное ветвление (если–то)</h4>
+          <p>При невыполнении условия никакое дополнительное действие не выполняется — управление сразу передаётся следующему шагу.</p>
+          <div class="code-block mt1">
+<strong>ЕСЛИ</strong> условие <strong>ТО</strong><br>
+  &nbsp;&nbsp;действие_1<br>
+<strong>КОНЕЦ ЕСЛИ</strong>
+          </div>
+          <p style="font-size:0.82rem;color:var(--text2);">Пример: если x < 0, то вывести «отрицательное»</p>
+        </div>
+      </div>
+    </div>
+
+    <div id="loop-tab" class="tab-content">
+      <h4 style="color:var(--warning);margin-bottom:0.6rem;">Циклический алгоритм</h4>
+      <p>Некоторые команды <strong>повторяются многократно</strong>. Различают два основных типа циклов:</p>
+      <div class="algo-types mt2">
+        <div class="algo-type-card">
+          <h4>🔵 Цикл с условием (пока)</h4>
+          <p>Тело цикла повторяется <strong>пока</strong> условие истинно. Количество повторений заранее неизвестно.</p>
+          <div class="code-block mt1">
+<strong>ПОКА</strong> условие <strong>ВЫПОЛНЯТЬ</strong><br>
+  &nbsp;&nbsp;тело цикла<br>
+<strong>КОНЕЦ ЦИКЛА</strong>
+          </div>
+          <p style="font-size:0.82rem;color:var(--text2);">Пример: накапливать сумму цифр числа, пока число ≠ 0.</p>
+        </div>
+        <div class="algo-type-card">
+          <h4>🟢 Цикл со счётчиком (для / от–до)</h4>
+          <p>Тело цикла повторяется заданное <strong>фиксированное число раз</strong>. Используется переменная-счётчик (обычно <code>i</code>).</p>
+          <div class="code-block mt1">
+<strong>ДЛЯ</strong> i <strong>ОТ</strong> 1 <strong>ДО</strong> n <strong>ВЫПОЛНЯТЬ</strong><br>
+  &nbsp;&nbsp;тело цикла<br>
+<strong>КОНЕЦ ЦИКЛА</strong>
+          </div>
+          <p style="font-size:0.82rem;color:var(--text2);">Пример: вычислить сумму чисел от 1 до n.</p>
+        </div>
+      </div>
+      <div class="info-box warning mt2">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M10.29 3.86L1.82 18a2 2 0 001.71 3h16.94a2 2 0 001.71-3L13.71 3.86a2 2 0 00-3.42 0z"/><line x1="12" y1="9" x2="12" y2="13"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg>
+        <div><strong>Важно:</strong> В циклическом алгоритме обязательно должна быть команда, изменяющая значение переменной условия (счётчик), иначе цикл станет бесконечным — будет нарушено свойство <em>результативности</em>.</div>
+      </div>
+    </div>
+  </div>
+</div>
+
+
+<!-- =============================== FLOWCHARTS SECTION =============================== -->
+<div id="section-flowcharts" class="section">
+  <div class="section-header">
+    <div class="section-title">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="6" height="4" rx="1"/><polygon points="12,8 20,8 16,14"/><rect x="2" y="17" width="6" height="4" rx="1"/></svg>
+      Блок-схемы
+    </div>
+    <div class="section-sub">Стандартные элементы блок-схем, правила соединения и примеры алгоритмов</div>
+  </div>
+
+  <!-- SYMBOLS -->
+  <div class="card">
+    <div class="card-title">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 15s1-1 4-1 5 2 8 2 4-1 4-1V3s-1 1-4 1-5-2-8-2-4 1-4 1z"/><line x1="4" y1="22" x2="4" y2="15"/></svg>
+      Стандартные обозначения блок-схем (ГОСТ)
+    </div>
+    <div class="symbols-grid">
+      <div class="symbol-card">
+        <svg viewBox="0 0 80 50"><ellipse cx="40" cy="25" rx="36" ry="18" fill="none" stroke="var(--accent)" stroke-width="2"/><text x="40" y="29" font-size="10" fill="var(--text)" text-anchor="middle" font-family="sans-serif">Начало/Конец</text></svg>
+        <div class="sym-name">Начало / Конец</div>
+        <div class="sym-desc">Овал (терминатор). Начинает и заканчивает алгоритм.</div>
+      </div>
+      <div class="symbol-card">
+        <svg viewBox="0 0 80 50"><polygon points="10,38 18,12 70,12 62,38" fill="none" stroke="var(--success)" stroke-width="2"/><text x="40" y="29" font-size="9" fill="var(--text)" text-anchor="middle" font-family="sans-serif">Ввод/Вывод</text></svg>
+        <div class="sym-name">Ввод / Вывод</div>
+        <div class="sym-desc">Параллелограмм. Получение данных или вывод результата.</div>
+      </div>
+      <div class="symbol-card">
+        <svg viewBox="0 0 80 50"><rect x="8" y="10" width="64" height="30" rx="2" fill="none" stroke="var(--warning)" stroke-width="2"/><text x="40" y="29" font-size="9" fill="var(--text)" text-anchor="middle" font-family="sans-serif">Обработка</text></svg>
+        <div class="sym-name">Обработка / Действие</div>
+        <div class="sym-desc">Прямоугольник. Вычисление, присваивание, операция.</div>
+      </div>
+      <div class="symbol-card">
+        <svg viewBox="0 0 80 50"><polygon points="40,5 76,25 40,45 4,25" fill="none" stroke="var(--danger)" stroke-width="2"/><text x="40" y="27" font-size="8.5" fill="var(--text)" text-anchor="middle" font-family="sans-serif">Условие?</text></svg>
+        <div class="sym-name">Условие / Ветвление</div>
+        <div class="sym-desc">Ромб. Проверка условия, выход «Да» или «Нет».</div>
+      </div>
+      <div class="symbol-card">
+        <svg viewBox="0 0 80 50">
+          <line x1="40" y1="2" x2="40" y2="12" stroke="var(--text3)" stroke-width="1.5"/>
+          <polygon points="40,12 36,8 44,8" fill="var(--text3)"/>
+          <text x="40" y="30" font-size="22" fill="var(--accent)" text-anchor="middle">↓</text>
+        </svg>
+        <div class="sym-name">Стрелки (соединители)</div>
+        <div class="sym-desc">Линии со стрелками указывают порядок выполнения шагов.</div>
+      </div>
+      <div class="symbol-card">
+        <svg viewBox="0 0 80 50">
+          <rect x="8" y="8" width="64" height="14" rx="2" fill="none" stroke="var(--info)" stroke-width="2"/>
+          <line x1="8" y1="38" x2="72" y2="38" stroke="var(--info)" stroke-width="2"/>
+          <text x="40" y="20" font-size="8" fill="var(--text)" text-anchor="middle" font-family="sans-serif">i от 1 до N</text>
+          <text x="40" y="41" font-size="8" fill="var(--text2)" text-anchor="middle" font-family="sans-serif">конец цикла</text>
+        </svg>
+        <div class="sym-name">Блок цикла</div>
+        <div class="sym-desc">Пара блоков для цикла со счётчиком (начало и конец).</div>
+      </div>
+    </div>
+
+    <div class="divider"></div>
+    <h4 class="mb2">📋 Сводная таблица элементов блок-схемы</h4>
+    <div style="overflow-x:auto;">
+    <table class="syms-table">
+      <tr><th>Фигура</th><th>Название</th><th>Содержание</th><th>Применение</th></tr>
+      <tr><td>Овал ⬭</td><td>Начало / Конец</td><td>«Начало» или «Конец»</td><td>Начало и конец алгоритма</td></tr>
+      <tr><td>Параллелограмм ▱</td><td>Ввод / Вывод</td><td>«Ввести a, b» или «Вывести S»</td><td>Операции ввода и вывода данных</td></tr>
+      <tr><td>Прямоугольник ▭</td><td>Обработка / Действие</td><td>«S := S + i» или «a := a mod b»</td><td>Вычисления, присваивания</td></tr>
+      <tr><td>Ромб ◇</td><td>Условие / Решение</td><td>«a > b?», «i ≤ n?»</td><td>Ветвление и проверка условий цикла</td></tr>
+      <tr><td>Стрелки →</td><td>Соединители</td><td>Метки «Да» и «Нет»</td><td>Направление выполнения</td></tr>
+    </table>
+    </div>
+
+    <div class="info-box info mt2">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="M12 16v-4M12 8h.01"/></svg>
+      <div>
+        <strong>Правила соединения блоков:</strong>
+        <ul style="margin-top:0.3rem;font-size:0.88rem;">
+          <li>Стрелки идут <strong>сверху вниз</strong> и <strong>слева направо</strong> (основное направление).</li>
+          <li>Из ромба (условие) выходят <strong>две стрелки</strong>: «Да» и «Нет» — с подписями!</li>
+          <li>Петля цикла всегда возвращается <strong>назад к блоку проверки</strong> условия.</li>
+          <li>Блок-схема всегда имеет <strong>одно начало</strong> и <strong>один конец</strong>.</li>
+          <li>Стрелки не должны пересекаться без соединительного узла.</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+
+  <!-- EXAMPLE FLOWCHARTS -->
+  <div class="card">
+    <div class="card-title">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="1" y="4" width="22" height="16" rx="2"/><path d="M1 10h22"/></svg>
+      Примеры блок-схем алгоритмов
+    </div>
+    <div class="tabs">
+      <div class="tab active" onclick="switchTab(this,'fc-linear')">📏 Линейный</div>
+      <div class="tab" onclick="switchTab(this,'fc-branch')">🔀 Ветвление</div>
+      <div class="tab" onclick="switchTab(this,'fc-loop')">🔄 Цикл «пока»</div>
+      <div class="tab" onclick="switchTab(this,'fc-counter')">🔢 Цикл со счётчиком</div>
+    </div>
+
+    <!-- Linear FC -->
+    <div id="fc-linear" class="tab-content active" style="display:flex;gap:1.5rem;align-items:flex-start;flex-wrap:wrap;">
+      <div style="flex:0 0 auto;">
+        <svg width="180" height="340" viewBox="0 0 180 340">
+          <defs><marker id="arr" markerWidth="8" markerHeight="8" refX="4" refY="4" orient="auto"><polygon points="0,0 8,4 0,8" fill="var(--text3)"/></marker></defs>
+          <!-- Начало -->
+          <ellipse cx="90" cy="30" rx="60" ry="22" fill="var(--accent-light)" stroke="var(--accent)" stroke-width="2"/>
+          <text x="90" y="34" text-anchor="middle" font-size="12" fill="var(--text)" font-family="sans-serif">Начало</text>
+          <line x1="90" y1="52" x2="90" y2="72" stroke="var(--text3)" stroke-width="1.5" marker-end="url(#arr)"/>
+          <!-- Ввод -->
+          <polygon points="20,74 30,96 160,96 150,74" fill="var(--success-light)" stroke="var(--success)" stroke-width="2"/>
+          <text x="90" y="89" text-anchor="middle" font-size="11" fill="var(--text)" font-family="sans-serif">Ввести a, b</text>
+          <line x1="90" y1="96" x2="90" y2="116" stroke="var(--text3)" stroke-width="1.5" marker-end="url(#arr)"/>
+          <!-- Действие -->
+          <rect x="25" y="118" width="130" height="34" rx="3" fill="var(--warning-light)" stroke="var(--warning)" stroke-width="2"/>
+          <text x="90" y="139" text-anchor="middle" font-size="11" fill="var(--text)" font-family="sans-serif">S := a × b</text>
+          <line x1="90" y1="152" x2="90" y2="172" stroke="var(--text3)" stroke-width="1.5" marker-end="url(#arr)"/>
+          <!-- Вывод -->
+          <polygon points="20,174 30,196 160,196 150,174" fill="var(--success-light)" stroke="var(--success)" stroke-width="2"/>
+          <text x="90" y="189" text-anchor="middle" font-size="11" fill="var(--text)" font-family="sans-serif">Вывести S</text>
+          <line x1="90" y1="196" x2="90" y2="216" stroke="var(--text3)" stroke-width="1.5" marker-end="url(#arr)"/>
+          <!-- Конец -->
+          <ellipse cx="90" cy="234" rx="60" ry="22" fill="var(--accent-light)" stroke="var(--accent)" stroke-width="2"/>
+          <text x="90" y="238" text-anchor="middle" font-size="12" fill="var(--text)" font-family="sans-serif">Конец</text>
+        </svg>
+      </div>
+      <div style="flex:1;min-width:200px;">
+        <h4 style="color:var(--success);margin-bottom:0.5rem;">Вычисление площади прямоугольника</h4>
+        <p style="font-size:0.9rem;color:var(--text2);">Линейный алгоритм: все шаги выполняются строго последовательно.</p>
+        <div class="code-block mt2">
+1. <b>Начало</b><br>
+2. Ввести a (длина), b (ширина)<br>
+3. S := a × b<br>
+4. Вывести S<br>
+5. <b>Конец</b>
+        </div>
+        <div class="info-box success mt2">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 11.08V12a10 10 0 11-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/></svg>
+          <div>Ни одна команда не пропускается и не повторяется. Нет ни одного ромба (условия).</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Branch FC -->
+    <div id="fc-branch" class="tab-content" style="display:none;gap:1.5rem;align-items:flex-start;flex-wrap:wrap;">
+      <div style="flex:0 0 auto;">
+        <svg width="220" height="380" viewBox="0 0 220 380">
+          <defs><marker id="arr2" markerWidth="8" markerHeight="8" refX="4" refY="4" orient="auto"><polygon points="0,0 8,4 0,8" fill="var(--text3)"/></marker></defs>
+          <ellipse cx="110" cy="30" rx="60" ry="22" fill="var(--accent-light)" stroke="var(--accent)" stroke-width="2"/>
+          <text x="110" y="34" text-anchor="middle" font-size="12" fill="var(--text)" font-family="sans-serif">Начало</text>
+          <line x1="110" y1="52" x2="110" y2="72" stroke="var(--text3)" stroke-width="1.5" marker-end="url(#arr2)"/>
+          <polygon points="50,74 60,96 170,96 160,74" fill="var(--success-light)" stroke="var(--success)" stroke-width="2"/>
+          <text x="110" y="89" text-anchor="middle" font-size="11" fill="var(--text)" font-family="sans-serif">Ввести a, b</text>
+          <line x1="110" y1="96" x2="110" y2="116" stroke="var(--text3)" stroke-width="1.5" marker-end="url(#arr2)"/>
+          <!-- Ромб -->
+          <polygon points="110,118 185,148 110,178 35,148" fill="var(--danger-light)" stroke="var(--danger)" stroke-width="2"/>
+          <text x="110" y="152" text-anchor="middle" font-size="11" fill="var(--text)" font-family="sans-serif">a > b ?</text>
+          <!-- Да — влево -->
+          <line x1="35" y1="148" x2="20" y2="148" stroke="var(--text3)" stroke-width="1.5"/>
+          <line x1="20" y1="148" x2="20" y2="208" stroke="var(--text3)" stroke-width="1.5" marker-end="url(#arr2)"/>
+          <text x="22" y="143" font-size="10" fill="var(--success)" font-family="sans-serif">Да</text>
+          <rect x="2" y="210" width="90" height="30" rx="3" fill="var(--warning-light)" stroke="var(--warning)" stroke-width="2"/>
+          <text x="47" y="229" text-anchor="middle" font-size="10" fill="var(--text)" font-family="sans-serif">max := a</text>
+          <!-- Нет — вправо -->
+          <line x1="185" y1="148" x2="200" y2="148" stroke="var(--text3)" stroke-width="1.5"/>
+          <line x1="200" y1="148" x2="200" y2="208" stroke="var(--text3)" stroke-width="1.5" marker-end="url(#arr2)"/>
+          <text x="187" y="143" font-size="10" fill="var(--danger)" font-family="sans-serif">Нет</text>
+          <rect x="128" y="210" width="90" height="30" rx="3" fill="var(--warning-light)" stroke="var(--warning)" stroke-width="2"/>
+          <text x="173" y="229" text-anchor="middle" font-size="10" fill="var(--text)" font-family="sans-serif">max := b</text>
+          <!-- Слияние -->
+          <line x1="47" y1="240" x2="47" y2="265" stroke="var(--text3)" stroke-width="1.5"/>
+          <line x1="173" y1="240" x2="173" y2="265" stroke="var(--text3)" stroke-width="1.5"/>
+          <line x1="47" y1="265" x2="173" y2="265" stroke="var(--text3)" stroke-width="1.5"/>
+          <line x1="110" y1="265" x2="110" y2="285" stroke="var(--text3)" stroke-width="1.5" marker-end="url(#arr2)"/>
+          <polygon points="50,287 60,309 170,309 160,287" fill="var(--success-light)" stroke="var(--success)" stroke-width="2"/>
+          <text x="110" y="302" text-anchor="middle" font-size="11" fill="var(--text)" font-family="sans-serif">Вывести max</text>
+          <line x1="110" y1="309" x2="110" y2="329" stroke="var(--text3)" stroke-width="1.5" marker-end="url(#arr2)"/>
+          <ellipse cx="110" cy="348" rx="60" ry="22" fill="var(--accent-light)" stroke="var(--accent)" stroke-width="2"/>
+          <text x="110" y="352" text-anchor="middle" font-size="12" fill="var(--text)" font-family="sans-serif">Конец</text>
+        </svg>
+      </div>
+      <div style="flex:1;min-width:200px;">
+        <h4 style="color:var(--accent);margin-bottom:0.5rem;">Нахождение максимума двух чисел</h4>
+        <p style="font-size:0.9rem;color:var(--text2);">Полное ветвление: из ромба выходят обе ветви — «Да» и «Нет», после чего они сливаются.</p>
+        <div class="code-block mt2">
+1. Начало<br>
+2. Ввести a, b<br>
+3. <b>ЕСЛИ</b> a > b <b>ТО</b><br>
+   &nbsp;max := a<br>
+   <b>ИНАЧЕ</b><br>
+   &nbsp;max := b<br>
+4. Вывести max<br>
+5. Конец
+        </div>
+        <div class="info-box info mt2">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="M12 16v-4M12 8h.01"/></svg>
+          <div>Запомните: из ромба <strong>всегда</strong> выходят стрелки, помеченные «Да» и «Нет». Непомеченные стрелки — ошибка в блок-схеме!</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- While loop FC -->
+    <div id="fc-loop" class="tab-content" style="display:none;gap:1.5rem;align-items:flex-start;flex-wrap:wrap;">
+      <div style="flex:0 0 auto;">
+        <svg width="200" height="400" viewBox="0 0 200 400">
+          <defs><marker id="arr3" markerWidth="8" markerHeight="8" refX="4" refY="4" orient="auto"><polygon points="0,0 8,4 0,8" fill="var(--text3)"/></marker></defs>
+          <ellipse cx="100" cy="28" rx="55" ry="20" fill="var(--accent-light)" stroke="var(--accent)" stroke-width="2"/>
+          <text x="100" y="32" text-anchor="middle" font-size="11" fill="var(--text)" font-family="sans-serif">Начало</text>
+          <line x1="100" y1="48" x2="100" y2="65" stroke="var(--text3)" stroke-width="1.5" marker-end="url(#arr3)"/>
+          <!-- Ввод -->
+          <polygon points="35,67 43,87 165,87 157,67" fill="var(--success-light)" stroke="var(--success)" stroke-width="2"/>
+          <text x="100" y="81" text-anchor="middle" font-size="10" fill="var(--text)" font-family="sans-serif">Ввести n; S:=0; i:=1</text>
+          <line x1="100" y1="87" x2="100" y2="107" stroke="var(--text3)" stroke-width="1.5" marker-end="url(#arr3)"/>
+          <!-- Условие -->
+          <polygon points="100,109 170,135 100,161 30,135" fill="var(--danger-light)" stroke="var(--danger)" stroke-width="2"/>
+          <text x="100" y="139" text-anchor="middle" font-size="10" fill="var(--text)" font-family="sans-serif">i ≤ n ?</text>
+          <!-- Да - вниз -->
+          <line x1="100" y1="161" x2="100" y2="181" stroke="var(--text3)" stroke-width="1.5" marker-end="url(#arr3)"/>
+          <text x="104" y="175" font-size="10" fill="var(--success)" font-family="sans-serif">Да</text>
+          <!-- Тело цикла -->
+          <rect x="40" y="183" width="120" height="28" rx="3" fill="var(--warning-light)" stroke="var(--warning)" stroke-width="2"/>
+          <text x="100" y="201" text-anchor="middle" font-size="10" fill="var(--text)" font-family="sans-serif">S := S + i</text>
+          <line x1="100" y1="211" x2="100" y2="231" stroke="var(--text3)" stroke-width="1.5" marker-end="url(#arr3)"/>
+          <rect x="40" y="233" width="120" height="28" rx="3" fill="var(--warning-light)" stroke="var(--warning)" stroke-width="2"/>
+          <text x="100" y="251" text-anchor="middle" font-size="10" fill="var(--text)" font-family="sans-serif">i := i + 1</text>
+          <!-- Возврат стрелки -->
+          <line x1="40" y1="247" x2="15" y2="247" stroke="var(--text3)" stroke-width="1.5"/>
+          <line x1="15" y1="247" x2="15" y2="135" stroke="var(--text3)" stroke-width="1.5"/>
+          <line x1="15" y1="135" x2="29" y2="135" stroke="var(--text3)" stroke-width="1.5" marker-end="url(#arr3)"/>
+          <!-- Нет -->
+          <line x1="170" y1="135" x2="190" y2="135" stroke="var(--text3)" stroke-width="1.5"/>
+          <line x1="190" y1="135" x2="190" y2="295" stroke="var(--text3)" stroke-width="1.5"/>
+          <line x1="190" y1="295" x2="155" y2="295" stroke="var(--text3)" stroke-width="1.5" marker-end="url(#arr3)"/>
+          <text x="172" y="130" font-size="10" fill="var(--danger)" font-family="sans-serif">Нет</text>
+          <!-- Вывод -->
+          <polygon points="40,297 50,317 160,317 150,297" fill="var(--success-light)" stroke="var(--success)" stroke-width="2"/>
+          <text x="100" y="311" text-anchor="middle" font-size="10" fill="var(--text)" font-family="sans-serif">Вывести S</text>
+          <line x1="100" y1="317" x2="100" y2="337" stroke="var(--text3)" stroke-width="1.5" marker-end="url(#arr3)"/>
+          <ellipse cx="100" cy="355" rx="55" ry="20" fill="var(--accent-light)" stroke="var(--accent)" stroke-width="2"/>
+          <text x="100" y="359" text-anchor="middle" font-size="11" fill="var(--text)" font-family="sans-serif">Конец</text>
+        </svg>
+      </div>
+      <div style="flex:1;min-width:200px;">
+        <h4 style="color:var(--warning);margin-bottom:0.5rem;">Сумма чисел от 1 до n (цикл «пока»)</h4>
+        <p style="font-size:0.9rem;color:var(--text2);">Используется переменная-счётчик <code>i</code> и накопитель суммы <code>S</code>.</p>
+        <div class="code-block mt2">
+1. Ввести n<br>
+2. S := 0; i := 1<br>
+3. <b>ПОКА</b> i ≤ n <b>ВЫПОЛНЯТЬ:</b><br>
+   &nbsp;S := S + i<br>
+   &nbsp;i := i + 1<br>
+4. Вывести S<br>
+5. Конец
+        </div>
+        <div class="info-box warning mt2">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M10.29 3.86L1.82 18a2 2 0 001.71 3h16.94a2 2 0 001.71-3L13.71 3.86a2 2 0 00-3.42 0z"/><line x1="12" y1="9" x2="12" y2="13"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg>
+          <div>При n=4: S = 1+2+3+4 = <strong>10</strong>. Цикл повторяется 4 раза.</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Counter loop FC -->
+    <div id="fc-counter" class="tab-content" style="display:none;gap:1.5rem;align-items:flex-start;flex-wrap:wrap;">
+      <div style="flex:0 0 auto;">
+        <svg width="180" height="340" viewBox="0 0 180 340">
+          <defs><marker id="arr4" markerWidth="8" markerHeight="8" refX="4" refY="4" orient="auto"><polygon points="0,0 8,4 0,8" fill="var(--text3)"/></marker></defs>
+          <ellipse cx="90" cy="28" rx="55" ry="20" fill="var(--accent-light)" stroke="var(--accent)" stroke-width="2"/>
+          <text x="90" y="32" text-anchor="middle" font-size="11" fill="var(--text)" font-family="sans-serif">Начало</text>
+          <line x1="90" y1="48" x2="90" y2="65" stroke="var(--text3)" stroke-width="1.5" marker-end="url(#arr4)"/>
+          <polygon points="30,67 38,87 150,87 142,67" fill="var(--success-light)" stroke="var(--success)" stroke-width="2"/>
+          <text x="90" y="81" text-anchor="middle" font-size="10" fill="var(--text)" font-family="sans-serif">Ввести n; S:=0</text>
+          <line x1="90" y1="87" x2="90" y2="107" stroke="var(--text3)" stroke-width="1.5" marker-end="url(#arr4)"/>
+          <!-- Начало цикла -->
+          <rect x="20" y="109" width="140" height="26" rx="3" fill="var(--info-light)" stroke="var(--info)" stroke-width="2"/>
+          <text x="90" y="126" text-anchor="middle" font-size="10" fill="var(--text)" font-family="sans-serif">i от 1 до n, шаг 1</text>
+          <line x1="90" y1="135" x2="90" y2="155" stroke="var(--text3)" stroke-width="1.5" marker-end="url(#arr4)"/>
+          <!-- Тело -->
+          <rect x="30" y="157" width="120" height="26" rx="3" fill="var(--warning-light)" stroke="var(--warning)" stroke-width="2"/>
+          <text x="90" y="174" text-anchor="middle" font-size="10" fill="var(--text)" font-family="sans-serif">S := S + i</text>
+          <line x1="90" y1="183" x2="90" y2="203" stroke="var(--text3)" stroke-width="1.5" marker-end="url(#arr4)"/>
+          <!-- Конец цикла -->
+          <rect x="20" y="205" width="140" height="26" rx="3" fill="var(--info-light)" stroke="var(--info)" stroke-width="2"/>
+          <text x="90" y="222" text-anchor="middle" font-size="10" fill="var(--text)" font-family="sans-serif">конец цикла (i)</text>
+          <line x1="90" y1="231" x2="90" y2="251" stroke="var(--text3)" stroke-width="1.5" marker-end="url(#arr4)"/>
+          <polygon points="25,253 35,273 155,273 145,253" fill="var(--success-light)" stroke="var(--success)" stroke-width="2"/>
+          <text x="90" y="267" text-anchor="middle" font-size="10" fill="var(--text)" font-family="sans-serif">Вывести S</text>
+          <line x1="90" y1="273" x2="90" y2="293" stroke="var(--text3)" stroke-width="1.5" marker-end="url(#arr4)"/>
+          <ellipse cx="90" cy="311" rx="55" ry="20" fill="var(--accent-light)" stroke="var(--accent)" stroke-width="2"/>
+          <text x="90" y="315" text-anchor="middle" font-size="11" fill="var(--text)" font-family="sans-serif">Конец</text>
+        </svg>
+      </div>
+      <div style="flex:1;min-width:200px;">
+        <h4 style="color:var(--info);margin-bottom:0.5rem;">Сумма от 1 до n (цикл со счётчиком)</h4>
+        <p style="font-size:0.9rem;color:var(--text2);">Параметрический цикл: счётчик <code>i</code> автоматически изменяется от 1 до n с шагом 1.</p>
+        <div class="code-block mt2">
+1. Ввести n<br>
+2. S := 0<br>
+3. <b>ДЛЯ</b> i <b>ОТ</b> 1 <b>ДО</b> n <b>ВЫПОЛНЯТЬ:</b><br>
+   &nbsp;S := S + i<br>
+4. Вывести S<br>
+5. Конец
+        </div>
+        <div class="info-box info mt2">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="M12 16v-4M12 8h.01"/></svg>
+          <div>Результат идентичен циклу «пока», но запись короче и нагляднее. При n=5: S = 15.</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+
+<!-- =============================== PRACTICE SECTION =============================== -->
+<div id="section-practice" class="section">
+  <div class="section-header">
+    <div class="section-title">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M13 2H6a2 2 0 00-2 2v16a2 2 0 002 2h12a2 2 0 002-2V9z"/><polyline points="13 2 13 9 20 9"/></svg>
+      Практикум: Трассировщик алгоритмов
+    </div>
+    <div class="section-sub">Пошаговое выполнение блок-схем с таблицей переменных и режимом самопроверки</div>
+  </div>
+
+  <div class="card">
+    <div class="card-title">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polygon points="5 3 19 12 5 21 5 3"/></svg>
+      Интерактивный трассировщик блок-схем
+    </div>
+
+    <div style="margin-bottom:0.8rem;">
+      <label style="font-size:0.88rem;font-weight:600;color:var(--text2);display:block;margin-bottom:0.3rem;">Выберите алгоритм:</label>
+      <select class="fc-select" id="algo-select" onchange="loadAlgo()">
+        <option value="sum_1_to_n">Сумма чисел от 1 до n (цикл со счётчиком)</option>
+        <option value="sum_digits">Сумма цифр числа (цикл «пока»)</option>
+        <option value="max_of_three">Максимум из трёх чисел (ветвление)</option>
+        <option value="factorial">Факториал n! (цикл со счётчиком)</option>
+        <option value="count_even">Количество чётных чисел от 1 до n</option>
+        <option value="gcd">Наибольший общий делитель (алгоритм Евклида)</option>
+      </select>
+    </div>
+
+    <div class="fc-container">
+      <!-- Flowchart SVG -->
+      <div>
+        <div class="fc-svg-wrap" id="fc-diagram-wrap">
+          <div id="fc-diagram"></div>
+        </div>
+        <div class="step-label mt1" id="step-label">Шаг 0 / ?</div>
+      </div>
+
+      <!-- Controls & Trace -->
+      <div class="fc-controls">
+        <div>
+          <div style="font-size:0.82rem;font-weight:600;color:var(--text2);margin-bottom:0.3rem;">Управление:</div>
+          <div class="btn-row">
+            <button class="btn btn-secondary btn-sm" onclick="prevStep()" id="btn-back">◀ Назад</button>
+            <button class="btn btn-primary btn-sm" onclick="nextStep()" id="btn-next">Следующий ▶</button>
+          </div>
+          <div class="btn-row mt1">
+            <button class="btn btn-success btn-sm" onclick="toggleAutoPlay()" id="btn-auto">▶▶ Авто</button>
+            <button class="btn btn-secondary btn-sm" onclick="resetTrace()">↺ Сбросить</button>
+          </div>
+        </div>
+
+        <!-- Predict mode -->
+        <div id="predict-box" class="predict-box">
+          <div style="font-size:0.82rem;font-weight:700;color:var(--warning);">🧠 Самопроверка:</div>
+          <div id="predict-question" style="font-size:0.85rem;margin:0.3rem 0;"></div>
+          <input type="text" class="predict-input" id="predict-input" placeholder="Введите ваш ответ..."/>
+          <button class="btn btn-primary btn-sm btn-block" onclick="checkPredict()">Проверить</button>
+          <div class="predict-feedback" id="predict-feedback"></div>
+        </div>
+
+        <div>
+          <div style="font-size:0.82rem;font-weight:600;color:var(--text2);margin-bottom:0.3rem;">Текущий вывод:</div>
+          <div class="output-box" id="trace-output">—</div>
+        </div>
+
+        <div>
+          <div style="font-size:0.82rem;font-weight:600;color:var(--text2);margin-bottom:0.4rem;">Таблица трассировки:</div>
+          <div class="trace-table-wrap">
+            <table class="trace-table" id="trace-table">
+              <thead id="trace-head"></thead>
+              <tbody id="trace-body"></tbody>
+            </table>
+          </div>
+        </div>
+
+        <div style="margin-top:0.3rem;">
+          <label style="font-size:0.82rem;cursor:pointer;display:flex;align-items:center;gap:0.4rem;color:var(--text2);">
+            <input type="checkbox" id="predict-toggle" onchange="togglePredictMode()" style="accent-color:var(--accent)"/>
+            🧠 Режим самопроверки
+          </label>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Practice exercises -->
+  <div class="card">
+    <div class="card-title">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 11l3 3L22 4"/><path d="M21 12v7a2 2 0 01-2 2H5a2 2 0 01-2-2V5a2 2 0 012-2h11"/></svg>
+      Упражнения на трассировку (вручную)
+    </div>
+    <p style="font-size:0.9rem;color:var(--text2);margin-bottom:1rem;">Прочитайте алгоритм и заполните таблицу значений переменных. Нажмите «Показать ответ» для проверки.</p>
+
+    <div id="exercises-container"></div>
+  </div>
+</div>
+
+
+<!-- =============================== TESTS SECTION =============================== -->
+<div id="section-tests" class="section">
+  <div class="section-header">
+    <div class="section-title">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 11l3 3L22 4"/><path d="M21 12v7a2 2 0 01-2 2H5a2 2 0 01-2-2V5a2 2 0 012-2h11"/></svg>
+      Тесты в формате ДИМ / ГЭЦ
+    </div>
+    <div class="section-sub">Задания по информатике: алгоритмы, блок-схемы, трассировка — с подробным разбором</div>
+  </div>
+
+  <div id="test-start-screen" class="card" style="text-align:center;padding:2rem;">
+    <div style="font-size:3rem;margin-bottom:1rem;">📝</div>
+    <h3 style="margin-bottom:0.5rem;">Тест по теме «Алгоритмы и блок-схемы»</h3>
+    <p style="color:var(--text2);font-size:0.95rem;margin-bottom:1.5rem;">15 заданий • Несколько типов вопросов • Пошаговый разбор каждого ответа</p>
+    <div class="flex" style="justify-content:center;margin-bottom:1.5rem;gap:1rem;">
+      <div style="text-align:center;">
+        <div style="font-size:1.5rem;font-weight:800;color:var(--accent);">15</div>
+        <div style="font-size:0.8rem;color:var(--text3);">Вопросов</div>
+      </div>
+      <div style="text-align:center;">
+        <div style="font-size:1.5rem;font-weight:800;color:var(--success);">3</div>
+        <div style="font-size:0.8rem;color:var(--text3);">Типа заданий</div>
+      </div>
+      <div style="text-align:center;">
+        <div style="font-size:1.5rem;font-weight:800;color:var(--warning);">∞</div>
+        <div style="font-size:0.8rem;color:var(--text3);">Попыток</div>
+      </div>
+    </div>
+    <button class="btn btn-primary" style="font-size:1rem;padding:0.7rem 2rem;" onclick="startTest()">🚀 Начать тест</button>
+  </div>
+
+  <div id="test-question-screen" style="display:none;">
+    <div class="card" style="padding:1.5rem;">
+      <div class="test-status-row">
+        <span class="q-number" id="q-counter">Вопрос 1 / 15</span>
+        <span id="q-score-live" style="color:var(--success);font-weight:700;">✓ 0 баллов</span>
+      </div>
+      <div class="test-progress-bar"><div class="test-progress-fill" id="test-progress" style="width:0%"></div></div>
+      <div class="q-text" id="q-text"></div>
+      <div id="q-code-block" class="code-block" style="display:none;margin-bottom:1rem;"></div>
+      <div id="q-answer-area"></div>
+      <div class="explanation-box" id="q-explanation"></div>
+      <div style="margin-top:1rem;display:flex;gap:0.6rem;flex-wrap:wrap;">
+        <button class="btn btn-primary" id="btn-submit" onclick="submitAnswer()">Проверить ответ</button>
+        <button class="btn btn-secondary" id="btn-next-q" onclick="nextQuestion()" style="display:none;">Следующий вопрос →</button>
+      </div>
+    </div>
+  </div>
+
+  <div id="test-result-screen" style="display:none;">
+    <div class="score-display">
+      <div class="score-num" id="final-score">0/15</div>
+      <div class="score-label">правильных ответов</div>
+      <div class="score-grade" id="final-grade">—</div>
+    </div>
+    <div class="card">
+      <div class="card-title">📋 Разбор ответов</div>
+      <div class="review-list" id="review-list"></div>
+      <div class="topic-recs" id="topic-recs" style="display:none;">
+        <h4>📚 Рекомендации по темам:</h4>
+        <ul id="recs-list"></ul>
+      </div>
+    </div>
+    <div style="display:flex;gap:0.8rem;margin-top:1rem;flex-wrap:wrap;">
+      <button class="btn btn-primary" onclick="startTest()">🔄 Пройти тест заново</button>
+      <button class="btn btn-secondary" id="retry-mistakes-btn" onclick="retryMistakes()" style="display:none;">⚠ Повторить ошибки</button>
+    </div>
+  </div>
+</div>
+
+</div><!-- /main -->
+
+<script>
+// ===== THEME =====
+function toggleTheme(){
+  const html=document.documentElement;
+  const dark=html.getAttribute('data-theme')==='dark';
+  html.setAttribute('data-theme',dark?'light':'dark');
+  const icon=document.getElementById('theme-icon');
+  if(!dark){icon.innerHTML='<path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/>';}
+  else{icon.innerHTML='<circle cx="12" cy="12" r="5"/><path d="M12 1v2M12 21v2M4.22 4.22l1.42 1.42M18.36 18.36l1.42 1.42M1 12h2M21 12h2M4.22 19.78l1.42-1.42M18.36 5.64l1.42-1.42"/>';}
+}
+
+// ===== NAVIGATION =====
+function showSection(id,btn){
+  document.querySelectorAll('.section').forEach(s=>s.classList.remove('active'));
+  document.querySelectorAll('.nav-link').forEach(b=>b.classList.remove('active'));
+  document.getElementById('section-'+id).classList.add('active');
+  btn.classList.add('active');
+  if(id==='practice') initPractice();
+}
+
+// ===== TABS =====
+function switchTab(tabEl,contentId){
+  const container=tabEl.closest('.card')||tabEl.closest('.section');
+  container.querySelectorAll('.tab').forEach(t=>t.classList.remove('active'));
+  tabEl.classList.add('active');
+  container.querySelectorAll('.tab-content').forEach(c=>{
+    c.classList.remove('active');
+    c.style.display='none';
+  });
+  const target=document.getElementById(contentId);
+  if(target){target.classList.add('active');target.style.display='flex';}
+}
+// Fix tab-content display on init
+document.querySelectorAll('.tab-content').forEach(c=>{
+  if(!c.classList.contains('active'))c.style.display='none';
+  else c.style.display='flex';
+});
+
+// ===== ALGORITHMS DATA =====
+const algorithms={
+  sum_1_to_n:{
+    title:'Сумма чисел от 1 до n',
+    input:{n:5},
+    vars:['i','S'],
+    steps:[
+      {desc:'Начало',action:()=>({}),node:'start'},
+      {desc:'Ввод: n = 5',action:(v)=>{v.i=1;v.S=0;return {...v};},node:'init',note:'Инициализация: i:=1, S:=0'},
+      {desc:'Проверка: i ≤ n → 1 ≤ 5 → Да',action:(v)=>({...v}),node:'cond',note:'Условие цикла выполнено'},
+      {desc:'S := S + i → S = 0 + 1 = 1',action:(v)=>{v.S+=v.i;return {...v};},node:'body'},
+      {desc:'i := i + 1 → i = 2',action:(v)=>{v.i+=1;return {...v};},node:'inc'},
+      {desc:'Проверка: i ≤ n → 2 ≤ 5 → Да',action:(v)=>({...v}),node:'cond',note:''},
+      {desc:'S := S + i → S = 1 + 2 = 3',action:(v)=>{v.S+=v.i;return {...v};},node:'body'},
+      {desc:'i := i + 1 → i = 3',action:(v)=>{v.i+=1;return {...v};},node:'inc'},
+      {desc:'Проверка: i ≤ n → 3 ≤ 5 → Да',action:(v)=>({...v}),node:'cond'},
+      {desc:'S := S + i → S = 3 + 3 = 6',action:(v)=>{v.S+=v.i;return {...v};},node:'body'},
+      {desc:'i := i + 1 → i = 4',action:(v)=>{v.i+=1;return {...v};},node:'inc'},
+      {desc:'Проверка: i ≤ n → 4 ≤ 5 → Да',action:(v)=>({...v}),node:'cond'},
+      {desc:'S := S + i → S = 6 + 4 = 10',action:(v)=>{v.S+=v.i;return {...v};},node:'body'},
+      {desc:'i := i + 1 → i = 5',action:(v)=>{v.i+=1;return {...v};},node:'inc'},
+      {desc:'Проверка: i ≤ n → 5 ≤ 5 → Да',action:(v)=>({...v}),node:'cond'},
+      {desc:'S := S + i → S = 10 + 5 = 15',action:(v)=>{v.S+=v.i;return {...v};},node:'body'},
+      {desc:'i := i + 1 → i = 6',action:(v)=>{v.i+=1;return {...v};},node:'inc'},
+      {desc:'Проверка: i ≤ n → 6 ≤ 5 → Нет, выход из цикла',action:(v)=>({...v}),node:'cond',note:'Условие НЕ выполнено — выход'},
+      {desc:'Вывод: S = 15',action:(v)=>({...v}),node:'output',output:'S = 15'},
+      {desc:'Конец',action:(v)=>({...v}),node:'end'},
+    ],
+    svg:`<svg width="200" height="420" viewBox="0 0 200 420">
+      <defs><marker id="pa" markerWidth="8" markerHeight="8" refX="4" refY="4" orient="auto"><polygon points="0,0 8,4 0,8" fill="var(--text3)"/></marker></defs>
+      <ellipse id="nd-start" cx="100" cy="25" rx="55" ry="18" class="fc-node" fill="var(--accent-light)" stroke="var(--accent)" stroke-width="2"/>
+      <text x="100" y="29" text-anchor="middle" font-size="11" fill="var(--text)" font-family="sans-serif">Начало</text>
+      <line x1="100" y1="43" x2="100" y2="58" stroke="var(--text3)" stroke-width="1.5" marker-end="url(#pa)"/>
+      <polygon id="nd-init" points="30,60 40,80 165,80 155,60" class="fc-node" fill="var(--success-light)" stroke="var(--success)" stroke-width="2"/>
+      <text x="97" y="68" text-anchor="middle" font-size="9" fill="var(--text)" font-family="sans-serif">Ввести n</text>
+      <text x="97" y="78" text-anchor="middle" font-size="9" fill="var(--text)" font-family="sans-serif">S:=0; i:=1</text>
+      <line x1="100" y1="80" x2="100" y2="98" stroke="var(--text3)" stroke-width="1.5" marker-end="url(#pa)"/>
+      <polygon id="nd-cond" points="100,100 172,128 100,156 28,128" class="fc-node" fill="var(--danger-light)" stroke="var(--danger)" stroke-width="2"/>
+      <text x="100" y="132" text-anchor="middle" font-size="10" fill="var(--text)" font-family="sans-serif">i ≤ n ?</text>
+      <line x1="100" y1="156" x2="100" y2="174" stroke="var(--text3)" stroke-width="1.5" marker-end="url(#pa)"/>
+      <text x="104" y="170" font-size="9" fill="var(--success)" font-family="sans-serif">Да</text>
+      <rect id="nd-body" x="35" y="176" width="130" height="26" rx="2" class="fc-node" fill="var(--warning-light)" stroke="var(--warning)" stroke-width="2"/>
+      <text x="100" y="193" text-anchor="middle" font-size="10" fill="var(--text)" font-family="sans-serif">S := S + i</text>
+      <line x1="100" y1="202" x2="100" y2="220" stroke="var(--text3)" stroke-width="1.5" marker-end="url(#pa)"/>
+      <rect id="nd-inc" x="35" y="222" width="130" height="26" rx="2" class="fc-node" fill="var(--warning-light)" stroke="var(--warning)" stroke-width="2"/>
+      <text x="100" y="239" text-anchor="middle" font-size="10" fill="var(--text)" font-family="sans-serif">i := i + 1</text>
+      <line x1="35" y1="235" x2="12" y2="235" stroke="var(--text3)" stroke-width="1.5"/>
+      <line x1="12" y1="235" x2="12" y2="128" stroke="var(--text3)" stroke-width="1.5"/>
+      <line x1="12" y1="128" x2="27" y2="128" stroke="var(--text3)" stroke-width="1.5" marker-end="url(#pa)"/>
+      <line x1="172" y1="128" x2="188" y2="128" stroke="var(--text3)" stroke-width="1.5"/>
+      <line x1="188" y1="128" x2="188" y2="285" stroke="var(--text3)" stroke-width="1.5"/>
+      <line x1="188" y1="285" x2="155" y2="285" stroke="var(--text3)" stroke-width="1.5" marker-end="url(#pa)"/>
+      <text x="174" y="123" font-size="9" fill="var(--danger)" font-family="sans-serif">Нет</text>
+      <polygon id="nd-output" points="30,287 40,307 162,307 152,287" class="fc-node" fill="var(--success-light)" stroke="var(--success)" stroke-width="2"/>
+      <text x="96" y="301" text-anchor="middle" font-size="10" fill="var(--text)" font-family="sans-serif">Вывести S</text>
+      <line x1="100" y1="307" x2="100" y2="325" stroke="var(--text3)" stroke-width="1.5" marker-end="url(#pa)"/>
+      <ellipse id="nd-end" cx="100" cy="343" rx="55" ry="18" class="fc-node" fill="var(--accent-light)" stroke="var(--accent)" stroke-width="2"/>
+      <text x="100" y="347" text-anchor="middle" font-size="11" fill="var(--text)" font-family="sans-serif">Конец</text>
+    </svg>`
+  },
+  sum_digits:{
+    title:'Сумма цифр числа',
+    input:{N:1234},
+    vars:['N','S'],
+    steps:[
+      {desc:'Начало',action:()=>({}),node:'start'},
+      {desc:'Ввод: N = 1234',action:(v)=>{v.N=1234;v.S=0;return {...v};},node:'init'},
+      {desc:'Проверка: N ≠ 0 → 1234 ≠ 0 → Да',action:(v)=>({...v}),node:'cond'},
+      {desc:'S := S + N mod 10 → S = 0 + 4 = 4',action:(v)=>{v.S+=v.N%10;return {...v};},node:'body1'},
+      {desc:'N := N div 10 → N = 123',action:(v)=>{v.N=Math.floor(v.N/10);return {...v};},node:'body2'},
+      {desc:'Проверка: N ≠ 0 → 123 ≠ 0 → Да',action:(v)=>({...v}),node:'cond'},
+      {desc:'S := S + N mod 10 → S = 4 + 3 = 7',action:(v)=>{v.S+=v.N%10;return {...v};},node:'body1'},
+      {desc:'N := N div 10 → N = 12',action:(v)=>{v.N=Math.floor(v.N/10);return {...v};},node:'body2'},
+      {desc:'Проверка: N ≠ 0 → 12 ≠ 0 → Да',action:(v)=>({...v}),node:'cond'},
+      {desc:'S := S + N mod 10 → S = 7 + 2 = 9',action:(v)=>{v.S+=v.N%10;return {...v};},node:'body1'},
+      {desc:'N := N div 10 → N = 1',action:(v)=>{v.N=Math.floor(v.N/10);return {...v};},node:'body2'},
+      {desc:'Проверка: N ≠ 0 → 1 ≠ 0 → Да',action:(v)=>({...v}),node:'cond'},
+      {desc:'S := S + N mod 10 → S = 9 + 1 = 10',action:(v)=>{v.S+=v.N%10;return {...v};},node:'body1'},
+      {desc:'N := N div 10 → N = 0',action:(v)=>{v.N=Math.floor(v.N/10);return {...v};},node:'body2'},
+      {desc:'Проверка: N ≠ 0 → 0 ≠ 0 → Нет, выход',action:(v)=>({...v}),node:'cond'},
+      {desc:'Вывод: S = 10',action:(v)=>({...v}),node:'output',output:'S = 10 (1+2+3+4=10)'},
+      {desc:'Конец',action:(v)=>({...v}),node:'end'},
+    ],
+    svg:`<svg width="200" height="400" viewBox="0 0 200 400">
+      <defs><marker id="pb" markerWidth="8" markerHeight="8" refX="4" refY="4" orient="auto"><polygon points="0,0 8,4 0,8" fill="var(--text3)"/></marker></defs>
+      <ellipse id="nd-start" cx="100" cy="25" rx="55" ry="18" class="fc-node" fill="var(--accent-light)" stroke="var(--accent)" stroke-width="2"/>
+      <text x="100" y="29" text-anchor="middle" font-size="11" fill="var(--text)" font-family="sans-serif">Начало</text>
+      <line x1="100" y1="43" x2="100" y2="58" stroke="var(--text3)" stroke-width="1.5" marker-end="url(#pb)"/>
+      <polygon id="nd-init" points="25,60 35,80 165,80 155,60" class="fc-node" fill="var(--success-light)" stroke="var(--success)" stroke-width="2"/>
+      <text x="95" y="68" text-anchor="middle" font-size="9" fill="var(--text)" font-family="sans-serif">Ввести N</text>
+      <text x="95" y="78" text-anchor="middle" font-size="9" fill="var(--text)" font-family="sans-serif">S := 0</text>
+      <line x1="100" y1="80" x2="100" y2="98" stroke="var(--text3)" stroke-width="1.5" marker-end="url(#pb)"/>
+      <polygon id="nd-cond" points="100,100 172,128 100,156 28,128" class="fc-node" fill="var(--danger-light)" stroke="var(--danger)" stroke-width="2"/>
+      <text x="100" y="132" text-anchor="middle" font-size="10" fill="var(--text)" font-family="sans-serif">N ≠ 0 ?</text>
+      <line x1="100" y1="156" x2="100" y2="174" stroke="var(--text3)" stroke-width="1.5" marker-end="url(#pb)"/>
+      <text x="104" y="170" font-size="9" fill="var(--success)" font-family="sans-serif">Да</text>
+      <rect id="nd-body1" x="30" y="176" width="140" height="26" rx="2" class="fc-node" fill="var(--warning-light)" stroke="var(--warning)" stroke-width="2"/>
+      <text x="100" y="193" text-anchor="middle" font-size="10" fill="var(--text)" font-family="sans-serif">S := S + N mod 10</text>
+      <line x1="100" y1="202" x2="100" y2="220" stroke="var(--text3)" stroke-width="1.5" marker-end="url(#pb)"/>
+      <rect id="nd-body2" x="30" y="222" width="140" height="26" rx="2" class="fc-node" fill="var(--warning-light)" stroke="var(--warning)" stroke-width="2"/>
+      <text x="100" y="239" text-anchor="middle" font-size="10" fill="var(--text)" font-family="sans-serif">N := N div 10</text>
+      <line x1="30" y1="235" x2="10" y2="235" stroke="var(--text3)" stroke-width="1.5"/>
+      <line x1="10" y1="235" x2="10" y2="128" stroke="var(--text3)" stroke-width="1.5"/>
+      <line x1="10" y1="128" x2="27" y2="128" stroke="var(--text3)" stroke-width="1.5" marker-end="url(#pb)"/>
+      <line x1="172" y1="128" x2="188" y2="128" stroke="var(--text3)" stroke-width="1.5"/>
+      <line x1="188" y1="128" x2="188" y2="275" stroke="var(--text3)" stroke-width="1.5"/>
+      <line x1="188" y1="275" x2="155" y2="275" stroke="var(--text3)" stroke-width="1.5" marker-end="url(#pb)"/>
+      <text x="174" y="123" font-size="9" fill="var(--danger)" font-family="sans-serif">Нет</text>
+      <polygon id="nd-output" points="30,277 40,297 162,297 152,277" class="fc-node" fill="var(--success-light)" stroke="var(--success)" stroke-width="2"/>
+      <text x="96" y="291" text-anchor="middle" font-size="10" fill="var(--text)" font-family="sans-serif">Вывести S</text>
+      <line x1="100" y1="297" x2="100" y2="315" stroke="var(--text3)" stroke-width="1.5" marker-end="url(#pb)"/>
+      <ellipse id="nd-end" cx="100" cy="333" rx="55" ry="18" class="fc-node" fill="var(--accent-light)" stroke="var(--accent)" stroke-width="2"/>
+      <text x="100" y="337" text-anchor="middle" font-size="11" fill="var(--text)" font-family="sans-serif">Конец</text>
+    </svg>`
+  },
+  max_of_three:{
+    title:'Максимум из трёх чисел',
+    input:{a:3,b:7,c:5},
+    vars:['a','b','c','max'],
+    steps:[
+      {desc:'Начало',action:()=>({}),node:'start'},
+      {desc:'Ввод: a=3, b=7, c=5',action:(v)=>{v.a=3;v.b=7;v.c=5;return {...v};},node:'init'},
+      {desc:'Условие 1: a > b → 3 > 7 → Нет',action:(v)=>({...v}),node:'cond1'},
+      {desc:'Условие 2: b > c → 7 > 5 → Да',action:(v)=>({...v}),node:'cond2'},
+      {desc:'max := b → max = 7',action:(v)=>{v.max=v.b;return {...v};},node:'max_b'},
+      {desc:'Вывод: max = 7',action:(v)=>({...v}),node:'output',output:'max = 7'},
+      {desc:'Конец',action:(v)=>({...v}),node:'end'},
+    ],
+    svg:`<svg width="260" height="400" viewBox="0 0 260 400">
+      <defs><marker id="pc" markerWidth="8" markerHeight="8" refX="4" refY="4" orient="auto"><polygon points="0,0 8,4 0,8" fill="var(--text3)"/></marker></defs>
+      <ellipse id="nd-start" cx="130" cy="25" rx="60" ry="18" class="fc-node" fill="var(--accent-light)" stroke="var(--accent)" stroke-width="2"/>
+      <text x="130" y="29" text-anchor="middle" font-size="11" fill="var(--text)" font-family="sans-serif">Начало</text>
+      <line x1="130" y1="43" x2="130" y2="60" stroke="var(--text3)" stroke-width="1.5" marker-end="url(#pc)"/>
+      <polygon id="nd-init" points="50,62 60,82 200,82 190,62" class="fc-node" fill="var(--success-light)" stroke="var(--success)" stroke-width="2"/>
+      <text x="125" y="75" text-anchor="middle" font-size="10" fill="var(--text)" font-family="sans-serif">Ввести a, b, c</text>
+      <line x1="130" y1="82" x2="130" y2="100" stroke="var(--text3)" stroke-width="1.5" marker-end="url(#pc)"/>
+      <polygon id="nd-cond1" points="130,102 210,128 130,154 50,128" class="fc-node" fill="var(--danger-light)" stroke="var(--danger)" stroke-width="2"/>
+      <text x="130" y="132" text-anchor="middle" font-size="10" fill="var(--text)" font-family="sans-serif">a > b ?</text>
+      <line x1="130" y1="154" x2="130" y2="172" stroke="var(--text3)" stroke-width="1.5" marker-end="url(#pc)"/>
+      <text x="134" y="168" font-size="9" fill="var(--danger)" font-family="sans-serif">Нет</text>
+      <text x="168" y="123" font-size="9" fill="var(--success)" font-family="sans-serif">Да</text>
+      <line x1="210" y1="128" x2="240" y2="128" stroke="var(--text3)" stroke-width="1.5"/>
+      <line x1="240" y1="128" x2="240" y2="200" stroke="var(--text3)" stroke-width="1.5" marker-end="url(#pc)"/>
+      <rect id="nd-max_a" x="195" y="202" width="90" height="26" rx="2" class="fc-node" fill="var(--warning-light)" stroke="var(--warning)" stroke-width="2"/>
+      <text x="240" y="219" text-anchor="middle" font-size="10" fill="var(--text)" font-family="sans-serif">max := a</text>
+      <polygon id="nd-cond2" points="130,174 205,200 130,226 55,200" class="fc-node" fill="var(--danger-light)" stroke="var(--danger)" stroke-width="2"/>
+      <text x="130" y="204" text-anchor="middle" font-size="10" fill="var(--text)" font-family="sans-serif">b > c ?</text>
+      <line x1="130" y1="226" x2="130" y2="244" stroke="var(--text3)" stroke-width="1.5" marker-end="url(#pc)"/>
+      <text x="134" y="240" font-size="9" fill="var(--danger)" font-family="sans-serif">Нет</text>
+      <text x="162" y="195" font-size="9" fill="var(--success)" font-family="sans-serif">Да</text>
+      <rect id="nd-max_b" x="90" y="246" width="90" height="26" rx="2" class="fc-node" fill="var(--warning-light)" stroke="var(--warning)" stroke-width="2"/>
+      <text x="135" y="263" text-anchor="middle" font-size="10" fill="var(--text)" font-family="sans-serif">max := b</text>
+      <rect id="nd-max_c" x="10" y="270" width="90" height="26" rx="2" class="fc-node" fill="var(--warning-light)" stroke="var(--warning)" stroke-width="2"/>
+      <text x="55" y="287" text-anchor="middle" font-size="10" fill="var(--text)" font-family="sans-serif">max := c</text>
+      <line x1="55" y1="244" x2="55" y2="269" stroke="var(--text3)" stroke-width="1.5" marker-end="url(#pc)"/>
+      <line x1="55" y1="296" x2="55" y2="320" stroke="var(--text3)" stroke-width="1.5"/>
+      <line x1="135" y1="272" x2="135" y2="320" stroke="var(--text3)" stroke-width="1.5"/>
+      <line x1="240" y1="228" x2="240" y2="320" stroke="var(--text3)" stroke-width="1.5"/>
+      <line x1="55" y1="320" x2="240" y2="320" stroke="var(--text3)" stroke-width="1.5"/>
+      <line x1="130" y1="320" x2="130" y2="340" stroke="var(--text3)" stroke-width="1.5" marker-end="url(#pc)"/>
+      <polygon id="nd-output" points="55,342 65,362 195,362 185,342" class="fc-node" fill="var(--success-light)" stroke="var(--success)" stroke-width="2"/>
+      <text x="125" y="356" text-anchor="middle" font-size="10" fill="var(--text)" font-family="sans-serif">Вывести max</text>
+      <line x1="130" y1="362" x2="130" y2="380" stroke="var(--text3)" stroke-width="1.5" marker-end="url(#pc)"/>
+      <ellipse id="nd-end" cx="130" cy="393" rx="60" ry="18" class="fc-node" fill="var(--accent-light)" stroke="var(--accent)" stroke-width="2"/>
+      <text x="130" y="397" text-anchor="middle" font-size="11" fill="var(--text)" font-family="sans-serif">Конец</text>
+    </svg>`
+  },
+  factorial:{
+    title:'Факториал n!',
+    input:{n:5},
+    vars:['i','F'],
+    steps:[
+      {desc:'Начало',action:()=>({}),node:'start'},
+      {desc:'Ввод: n = 5; F := 1; i := 1',action:(v)=>{v.i=1;v.F=1;return {...v};},node:'init'},
+      {desc:'Проверка: i ≤ n → 1 ≤ 5 → Да',action:(v)=>({...v}),node:'cond'},
+      {desc:'F := F * i → F = 1 * 1 = 1',action:(v)=>{v.F*=v.i;return {...v};},node:'body'},
+      {desc:'i := i + 1 → i = 2',action:(v)=>{v.i++;return {...v};},node:'inc'},
+      {desc:'Проверка: i ≤ n → 2 ≤ 5 → Да',action:(v)=>({...v}),node:'cond'},
+      {desc:'F := F * i → F = 1 * 2 = 2',action:(v)=>{v.F*=v.i;return {...v};},node:'body'},
+      {desc:'i := i + 1 → i = 3',action:(v)=>{v.i++;return {...v};},node:'inc'},
+      {desc:'Проверка: i ≤ n → 3 ≤ 5 → Да',action:(v)=>({...v}),node:'cond'},
+      {desc:'F := F * i → F = 2 * 3 = 6',action:(v)=>{v.F*=v.i;return {...v};},node:'body'},
+      {desc:'i := i + 1 → i = 4',action:(v)=>{v.i++;return {...v};},node:'inc'},
+      {desc:'Проверка: i ≤ n → 4 ≤ 5 → Да',action:(v)=>({...v}),node:'cond'},
+      {desc:'F := F * i → F = 6 * 4 = 24',action:(v)=>{v.F*=v.i;return {...v};},node:'body'},
+      {desc:'i := i + 1 → i = 5',action:(v)=>{v.i++;return {...v};},node:'inc'},
+      {desc:'Проверка: i ≤ n → 5 ≤ 5 → Да',action:(v)=>({...v}),node:'cond'},
+      {desc:'F := F * i → F = 24 * 5 = 120',action:(v)=>{v.F*=v.i;return {...v};},node:'body'},
+      {desc:'i := i + 1 → i = 6',action:(v)=>{v.i++;return {...v};},node:'inc'},
+      {desc:'Проверка: i ≤ n → 6 ≤ 5 → Нет, выход',action:(v)=>({...v}),node:'cond'},
+      {desc:'Вывод: F = 120',action:(v)=>({...v}),node:'output',output:'5! = 120'},
+      {desc:'Конец',action:(v)=>({...v}),node:'end'},
+    ],
+    svg:`<svg width="200" height="380" viewBox="0 0 200 380">
+      <defs><marker id="pd" markerWidth="8" markerHeight="8" refX="4" refY="4" orient="auto"><polygon points="0,0 8,4 0,8" fill="var(--text3)"/></marker></defs>
+      <ellipse id="nd-start" cx="100" cy="22" rx="55" ry="18" class="fc-node" fill="var(--accent-light)" stroke="var(--accent)" stroke-width="2"/>
+      <text x="100" y="26" text-anchor="middle" font-size="11" fill="var(--text)" font-family="sans-serif">Начало</text>
+      <line x1="100" y1="40" x2="100" y2="56" stroke="var(--text3)" stroke-width="1.5" marker-end="url(#pd)"/>
+      <polygon id="nd-init" points="22,58 32,78 170,78 160,58" class="fc-node" fill="var(--success-light)" stroke="var(--success)" stroke-width="2"/>
+      <text x="96" y="66" text-anchor="middle" font-size="9" fill="var(--text)" font-family="sans-serif">Ввести n</text>
+      <text x="96" y="76" text-anchor="middle" font-size="9" fill="var(--text)" font-family="sans-serif">F:=1; i:=1</text>
+      <line x1="100" y1="78" x2="100" y2="96" stroke="var(--text3)" stroke-width="1.5" marker-end="url(#pd)"/>
+      <polygon id="nd-cond" points="100,98 170,124 100,150 30,124" class="fc-node" fill="var(--danger-light)" stroke="var(--danger)" stroke-width="2"/>
+      <text x="100" y="128" text-anchor="middle" font-size="10" fill="var(--text)" font-family="sans-serif">i ≤ n ?</text>
+      <line x1="100" y1="150" x2="100" y2="168" stroke="var(--text3)" stroke-width="1.5" marker-end="url(#pd)"/>
+      <text x="104" y="164" font-size="9" fill="var(--success)" font-family="sans-serif">Да</text>
+      <rect id="nd-body" x="30" y="170" width="140" height="26" rx="2" class="fc-node" fill="var(--warning-light)" stroke="var(--warning)" stroke-width="2"/>
+      <text x="100" y="187" text-anchor="middle" font-size="10" fill="var(--text)" font-family="sans-serif">F := F × i</text>
+      <line x1="100" y1="196" x2="100" y2="214" stroke="var(--text3)" stroke-width="1.5" marker-end="url(#pd)"/>
+      <rect id="nd-inc" x="30" y="216" width="140" height="26" rx="2" class="fc-node" fill="var(--warning-light)" stroke="var(--warning)" stroke-width="2"/>
+      <text x="100" y="233" text-anchor="middle" font-size="10" fill="var(--text)" font-family="sans-serif">i := i + 1</text>
+      <line x1="30" y1="229" x2="10" y2="229" stroke="var(--text3)" stroke-width="1.5"/>
+      <line x1="10" y1="229" x2="10" y2="124" stroke="var(--text3)" stroke-width="1.5"/>
+      <line x1="10" y1="124" x2="29" y2="124" stroke="var(--text3)" stroke-width="1.5" marker-end="url(#pd)"/>
+      <line x1="170" y1="124" x2="188" y2="124" stroke="var(--text3)" stroke-width="1.5"/>
+      <line x1="188" y1="124" x2="188" y2="276" stroke="var(--text3)" stroke-width="1.5"/>
+      <line x1="188" y1="276" x2="155" y2="276" stroke="var(--text3)" stroke-width="1.5" marker-end="url(#pd)"/>
+      <text x="172" y="119" font-size="9" fill="var(--danger)" font-family="sans-serif">Нет</text>
+      <polygon id="nd-output" points="30,278 40,298 158,298 148,278" class="fc-node" fill="var(--success-light)" stroke="var(--success)" stroke-width="2"/>
+      <text x="94" y="292" text-anchor="middle" font-size="10" fill="var(--text)" font-family="sans-serif">Вывести F</text>
+      <line x1="100" y1="298" x2="100" y2="316" stroke="var(--text3)" stroke-width="1.5" marker-end="url(#pd)"/>
+      <ellipse id="nd-end" cx="100" cy="332" rx="55" ry="18" class="fc-node" fill="var(--accent-light)" stroke="var(--accent)" stroke-width="2"/>
+      <text x="100" y="336" text-anchor="middle" font-size="11" fill="var(--text)" font-family="sans-serif">Конец</text>
+    </svg>`
+  },
+  count_even:{
+    title:'Количество чётных чисел от 1 до n',
+    input:{n:8},
+    vars:['i','k'],
+    steps:[
+      {desc:'Начало',action:()=>({}),node:'start'},
+      {desc:'Ввод: n = 8; k := 0; i := 1',action:(v)=>{v.i=1;v.k=0;return {...v};},node:'init'},
+      {desc:'Проверка: i ≤ n → 1 ≤ 8 → Да',action:(v)=>({...v}),node:'cond'},
+      {desc:'Условие: i mod 2 = 0 → 1 mod 2 = 1 ≠ 0 → Нет',action:(v)=>({...v}),node:'even'},
+      {desc:'i := i + 1 → i = 2',action:(v)=>{v.i++;return {...v};},node:'inc'},
+      {desc:'Проверка: i ≤ n → 2 ≤ 8 → Да',action:(v)=>({...v}),node:'cond'},
+      {desc:'Условие: i mod 2 = 0 → 2 mod 2 = 0 → Да',action:(v)=>({...v}),node:'even'},
+      {desc:'k := k + 1 → k = 1',action:(v)=>{v.k++;return {...v};},node:'k_inc'},
+      {desc:'i := i + 1 → i = 3',action:(v)=>{v.i++;return {...v};},node:'inc'},
+      {desc:'Проверка: 3 ≤ 8 → Да; 3 нечётное, пропускаем; i:=4',action:(v)=>{v.i+=2;return {...v};},node:'cond'},
+      {desc:'Условие: i mod 2 = 0 → 4 mod 2 = 0 → Да; k = 2; i = 5',action:(v)=>{v.k++;v.i++;return {...v};},node:'even'},
+      {desc:'Аналогично для 6 → k = 3; i = 7 → нечётное, i = 8',action:(v)=>{v.k++;v.i+=2;return {...v};},node:'k_inc'},
+      {desc:'Для 8: чётное → k = 4; i = 9',action:(v)=>{v.k++;v.i++;return {...v};},node:'k_inc'},
+      {desc:'Проверка: i ≤ n → 9 ≤ 8 → Нет, выход',action:(v)=>({...v}),node:'cond'},
+      {desc:'Вывод: k = 4',action:(v)=>({...v}),node:'output',output:'k = 4 (чётные: 2,4,6,8)'},
+      {desc:'Конец',action:(v)=>({...v}),node:'end'},
+    ],
+    svg:`<svg width="200" height="420" viewBox="0 0 200 420">
+      <defs><marker id="pe" markerWidth="8" markerHeight="8" refX="4" refY="4" orient="auto"><polygon points="0,0 8,4 0,8" fill="var(--text3)"/></marker></defs>
+      <ellipse id="nd-start" cx="100" cy="22" rx="55" ry="18" class="fc-node" fill="var(--accent-light)" stroke="var(--accent)" stroke-width="2"/>
+      <text x="100" y="26" text-anchor="middle" font-size="11" fill="var(--text)" font-family="sans-serif">Начало</text>
+      <line x1="100" y1="40" x2="100" y2="56" stroke="var(--text3)" stroke-width="1.5" marker-end="url(#pe)"/>
+      <polygon id="nd-init" points="22,58 32,78 170,78 160,58" class="fc-node" fill="var(--success-light)" stroke="var(--success)" stroke-width="2"/>
+      <text x="96" y="66" text-anchor="middle" font-size="9" fill="var(--text)" font-family="sans-serif">Ввести n</text>
+      <text x="96" y="76" text-anchor="middle" font-size="9" fill="var(--text)" font-family="sans-serif">k:=0; i:=1</text>
+      <line x1="100" y1="78" x2="100" y2="96" stroke="var(--text3)" stroke-width="1.5" marker-end="url(#pe)"/>
+      <polygon id="nd-cond" points="100,98 170,122 100,146 30,122" class="fc-node" fill="var(--danger-light)" stroke="var(--danger)" stroke-width="2"/>
+      <text x="100" y="126" text-anchor="middle" font-size="10" fill="var(--text)" font-family="sans-serif">i ≤ n ?</text>
+      <line x1="100" y1="146" x2="100" y2="162" stroke="var(--text3)" stroke-width="1.5" marker-end="url(#pe)"/>
+      <text x="104" y="158" font-size="9" fill="var(--success)" font-family="sans-serif">Да</text>
+      <polygon id="nd-even" points="100,164 168,190 100,216 32,190" class="fc-node" fill="var(--danger-light)" stroke="var(--danger)" stroke-width="2"/>
+      <text x="100" y="186" text-anchor="middle" font-size="9" fill="var(--text)" font-family="sans-serif">i mod 2</text>
+      <text x="100" y="198" text-anchor="middle" font-size="9" fill="var(--text)" font-family="sans-serif">= 0 ?</text>
+      <line x1="100" y1="216" x2="100" y2="234" stroke="var(--text3)" stroke-width="1.5" marker-end="url(#pe)"/>
+      <text x="104" y="230" font-size="9" fill="var(--danger)" font-family="sans-serif">Нет</text>
+      <text x="130" y="186" font-size="9" fill="var(--success)" font-family="sans-serif">Да</text>
+      <line x1="168" y1="190" x2="185" y2="190" stroke="var(--text3)" stroke-width="1.5"/>
+      <line x1="185" y1="190" x2="185" y2="244" stroke="var(--text3)" stroke-width="1.5" marker-end="url(#pe)"/>
+      <rect id="nd-k_inc" x="145" y="246" width="80" height="26" rx="2" class="fc-node" fill="var(--warning-light)" stroke="var(--warning)" stroke-width="2"/>
+      <text x="185" y="263" text-anchor="middle" font-size="10" fill="var(--text)" font-family="sans-serif">k := k+1</text>
+      <line x1="145" y1="259" x2="100" y2="259" stroke="var(--text3)" stroke-width="1.5"/>
+      <rect id="nd-inc" x="30" y="236" width="120" height="26" rx="2" class="fc-node" fill="var(--warning-light)" stroke="var(--warning)" stroke-width="2"/>
+      <text x="90" y="253" text-anchor="middle" font-size="10" fill="var(--text)" font-family="sans-serif">i := i + 1</text>
+      <line x1="30" y1="249" x2="10" y2="249" stroke="var(--text3)" stroke-width="1.5"/>
+      <line x1="10" y1="249" x2="10" y2="122" stroke="var(--text3)" stroke-width="1.5"/>
+      <line x1="10" y1="122" x2="29" y2="122" stroke="var(--text3)" stroke-width="1.5" marker-end="url(#pe)"/>
+      <line x1="170" y1="122" x2="192" y2="122" stroke="var(--text3)" stroke-width="1.5"/>
+      <line x1="192" y1="122" x2="192" y2="310" stroke="var(--text3)" stroke-width="1.5"/>
+      <line x1="192" y1="310" x2="158" y2="310" stroke="var(--text3)" stroke-width="1.5" marker-end="url(#pe)"/>
+      <text x="172" y="117" font-size="9" fill="var(--danger)" font-family="sans-serif">Нет</text>
+      <polygon id="nd-output" points="30,312 40,332 160,332 150,312" class="fc-node" fill="var(--success-light)" stroke="var(--success)" stroke-width="2"/>
+      <text x="95" y="326" text-anchor="middle" font-size="10" fill="var(--text)" font-family="sans-serif">Вывести k</text>
+      <line x1="100" y1="332" x2="100" y2="350" stroke="var(--text3)" stroke-width="1.5" marker-end="url(#pe)"/>
+      <ellipse id="nd-end" cx="100" cy="366" rx="55" ry="18" class="fc-node" fill="var(--accent-light)" stroke="var(--accent)" stroke-width="2"/>
+      <text x="100" y="370" text-anchor="middle" font-size="11" fill="var(--text)" font-family="sans-serif">Конец</text>
+    </svg>`
+  },
+  gcd:{
+    title:'НОД (Алгоритм Евклида)',
+    input:{a:48,b:18},
+    vars:['a','b'],
+    steps:[
+      {desc:'Начало',action:()=>({}),node:'start'},
+      {desc:'Ввод: a = 48, b = 18',action:(v)=>{v.a=48;v.b=18;return {...v};},node:'init'},
+      {desc:'Проверка: b ≠ 0 → 18 ≠ 0 → Да',action:(v)=>({...v}),node:'cond'},
+      {desc:'t := a mod b → 48 mod 18 = 12; a := b = 18; b := t = 12',action:(v)=>{let t=v.a%v.b;v.a=v.b;v.b=t;return {...v};},node:'body'},
+      {desc:'Проверка: b ≠ 0 → 12 ≠ 0 → Да',action:(v)=>({...v}),node:'cond'},
+      {desc:'t := a mod b → 18 mod 12 = 6; a := 12; b := 6',action:(v)=>{let t=v.a%v.b;v.a=v.b;v.b=t;return {...v};},node:'body'},
+      {desc:'Проверка: b ≠ 0 → 6 ≠ 0 → Да',action:(v)=>({...v}),node:'cond'},
+      {desc:'t := a mod b → 12 mod 6 = 0; a := 6; b := 0',action:(v)=>{let t=v.a%v.b;v.a=v.b;v.b=t;return {...v};},node:'body'},
+      {desc:'Проверка: b ≠ 0 → 0 ≠ 0 → Нет, выход',action:(v)=>({...v}),node:'cond'},
+      {desc:'Вывод: a = 6 (НОД)',action:(v)=>({...v}),node:'output',output:'НОД(48,18) = 6'},
+      {desc:'Конец',action:(v)=>({...v}),node:'end'},
+    ],
+    svg:`<svg width="200" height="360" viewBox="0 0 200 360">
+      <defs><marker id="pf" markerWidth="8" markerHeight="8" refX="4" refY="4" orient="auto"><polygon points="0,0 8,4 0,8" fill="var(--text3)"/></marker></defs>
+      <ellipse id="nd-start" cx="100" cy="22" rx="55" ry="18" class="fc-node" fill="var(--accent-light)" stroke="var(--accent)" stroke-width="2"/>
+      <text x="100" y="26" text-anchor="middle" font-size="11" fill="var(--text)" font-family="sans-serif">Начало</text>
+      <line x1="100" y1="40" x2="100" y2="56" stroke="var(--text3)" stroke-width="1.5" marker-end="url(#pf)"/>
+      <polygon id="nd-init" points="25,58 35,78 165,78 155,58" class="fc-node" fill="var(--success-light)" stroke="var(--success)" stroke-width="2"/>
+      <text x="95" y="72" text-anchor="middle" font-size="10" fill="var(--text)" font-family="sans-serif">Ввести a, b</text>
+      <line x1="100" y1="78" x2="100" y2="96" stroke="var(--text3)" stroke-width="1.5" marker-end="url(#pf)"/>
+      <polygon id="nd-cond" points="100,98 172,124 100,150 28,124" class="fc-node" fill="var(--danger-light)" stroke="var(--danger)" stroke-width="2"/>
+      <text x="100" y="128" text-anchor="middle" font-size="10" fill="var(--text)" font-family="sans-serif">b ≠ 0 ?</text>
+      <line x1="100" y1="150" x2="100" y2="168" stroke="var(--text3)" stroke-width="1.5" marker-end="url(#pf)"/>
+      <text x="104" y="164" font-size="9" fill="var(--success)" font-family="sans-serif">Да</text>
+      <rect id="nd-body" x="20" y="170" width="160" height="40" rx="2" class="fc-node" fill="var(--warning-light)" stroke="var(--warning)" stroke-width="2"/>
+      <text x="100" y="186" text-anchor="middle" font-size="9.5" fill="var(--text)" font-family="sans-serif">t := a mod b</text>
+      <text x="100" y="202" text-anchor="middle" font-size="9.5" fill="var(--text)" font-family="sans-serif">a := b; b := t</text>
+      <line x1="20" y1="190" x2="8" y2="190" stroke="var(--text3)" stroke-width="1.5"/>
+      <line x1="8" y1="190" x2="8" y2="124" stroke="var(--text3)" stroke-width="1.5"/>
+      <line x1="8" y1="124" x2="27" y2="124" stroke="var(--text3)" stroke-width="1.5" marker-end="url(#pf)"/>
+      <line x1="172" y1="124" x2="186" y2="124" stroke="var(--text3)" stroke-width="1.5"/>
+      <line x1="186" y1="124" x2="186" y2="260" stroke="var(--text3)" stroke-width="1.5"/>
+      <line x1="186" y1="260" x2="155" y2="260" stroke="var(--text3)" stroke-width="1.5" marker-end="url(#pf)"/>
+      <text x="174" y="119" font-size="9" fill="var(--danger)" font-family="sans-serif">Нет</text>
+      <polygon id="nd-output" points="30,262 40,282 160,282 150,262" class="fc-node" fill="var(--success-light)" stroke="var(--success)" stroke-width="2"/>
+      <text x="95" y="276" text-anchor="middle" font-size="10" fill="var(--text)" font-family="sans-serif">Вывести a</text>
+      <line x1="100" y1="282" x2="100" y2="300" stroke="var(--text3)" stroke-width="1.5" marker-end="url(#pf)"/>
+      <ellipse id="nd-end" cx="100" cy="316" rx="55" ry="18" class="fc-node" fill="var(--accent-light)" stroke="var(--accent)" stroke-width="2"/>
+      <text x="100" y="320" text-anchor="middle" font-size="11" fill="var(--text)" font-family="sans-serif">Конец</text>
+    </svg>`
+  }
+};
+
+// ===== TRACE STATE =====
+let curAlgo=null, stepIdx=0, vars={}, traceLog=[], autoTimer=null;
+let predictMode=false, awaitingPredict=false;
+
+function loadAlgo(){
+  const key=document.getElementById('algo-select').value;
+  curAlgo=JSON.parse(JSON.stringify(algorithms[key]));
+  curAlgo.svg=algorithms[key].svg;
+  curAlgo.steps=algorithms[key].steps;
+  stepIdx=0; vars={}; traceLog=[];
+  if(autoTimer){clearInterval(autoTimer);autoTimer=null;document.getElementById('btn-auto').textContent='▶▶ Авто';}
+  renderDiagram(); renderTraceTable(); updateStepLabel();
+  document.getElementById('trace-output').textContent='—';
+  document.getElementById('predict-box').classList.remove('show');
+  document.getElementById('predict-feedback').textContent='';
+  document.getElementById('predict-input').value='';
+}
+
+function renderDiagram(){
+  document.getElementById('fc-diagram').innerHTML=curAlgo.svg;
+}
+
+function highlightNode(nodeId){
+  document.querySelectorAll('#fc-diagram .fc-node').forEach(el=>el.classList.remove('active'));
+  if(nodeId){
+    const el=document.querySelector('#fc-diagram #nd-'+nodeId);
+    if(el)el.classList.add('active');
+  }
+}
+
+function renderTraceTable(){
+  const head=document.getElementById('trace-head');
+  const body=document.getElementById('trace-body');
+  const v=curAlgo.vars;
+  head.innerHTML='<tr><th>Шаг</th>'+v.map(x=>`<th>${x}</th>`).join('')+'<th>Описание</th></tr>';
+  body.innerHTML='';
+  traceLog.forEach((row,i)=>{
+    const tr=document.createElement('tr');
+    if(i===traceLog.length-1) tr.classList.add('current-row');
+    tr.innerHTML=`<td>${i+1}</td>`+v.map(x=>`<td>${row.vars[x]!==undefined?row.vars[x]:'—'}</td>`).join('')+`<td style="font-size:0.8rem;color:var(--text2);">${row.desc}</td>`;
+    body.appendChild(tr);
+  });
+  // Scroll to bottom
+  const wrap=document.querySelector('.trace-table-wrap');
+  if(wrap)wrap.scrollTop=wrap.scrollHeight;
+}
+
+function updateStepLabel(){
+  const total=curAlgo?curAlgo.steps.length:0;
+  document.getElementById('step-label').textContent=`Шаг ${stepIdx} / ${total-1}`;
+}
+
+function nextStep(){
+  if(!curAlgo) return;
+  if(stepIdx>=curAlgo.steps.length-1) return;
+  
+  if(predictMode && stepIdx>0 && !awaitingPredict){
+    // Show predict question
+    const nextStep=curAlgo.steps[stepIdx];
+    const varsAfter=JSON.parse(JSON.stringify(vars));
+    nextStep.action(varsAfter);
+    const changedVar=curAlgo.vars.find(v=>varsAfter[v]!==vars[v]);
+    if(changedVar && vars[changedVar]!==undefined){
+      document.getElementById('predict-question').textContent=`Каким будет значение ${changedVar} после этого шага?`;
+      document.getElementById('predict-box').classList.add('show');
+      document.getElementById('predict-input').value='';
+      document.getElementById('predict-feedback').textContent='';
+      document.getElementById('predict-input').dataset.expected=String(varsAfter[changedVar]);
+      awaitingPredict=true;
+      return;
+    }
+  }
+  awaitingPredict=false;
+  document.getElementById('predict-box').classList.remove('show');
+
+  stepIdx++;
+  const step=curAlgo.steps[stepIdx];
+  vars=step.action({...vars});
+  traceLog.push({vars:{...vars},desc:step.desc});
+  if(step.output) document.getElementById('trace-output').textContent=step.output;
+  highlightNode(step.node);
+  renderTraceTable();
+  updateStepLabel();
+}
+
+function prevStep(){
+  if(!curAlgo||stepIdx<=0) return;
+  if(autoTimer){clearInterval(autoTimer);autoTimer=null;document.getElementById('btn-auto').textContent='▶▶ Авто';}
+  awaitingPredict=false;
+  document.getElementById('predict-box').classList.remove('show');
+  stepIdx--;
+  traceLog.pop();
+  if(stepIdx>0){
+    const step=curAlgo.steps[stepIdx];
+    highlightNode(step.node);
+    // Recompute vars by replaying
+    vars={};
+    for(let i=1;i<=stepIdx;i++){
+      vars=curAlgo.steps[i].action({...vars});
+    }
+  } else {
+    vars={};
+    highlightNode(null);
+  }
+  renderTraceTable();
+  updateStepLabel();
+}
+
+function resetTrace(){
+  if(autoTimer){clearInterval(autoTimer);autoTimer=null;document.getElementById('btn-auto').textContent='▶▶ Авто';}
+  awaitingPredict=false;
+  document.getElementById('predict-box').classList.remove('show');
+  stepIdx=0; vars={}; traceLog=[];
+  document.getElementById('trace-output').textContent='—';
+  document.getElementById('predict-feedback').textContent='';
+  highlightNode(null);
+  renderTraceTable();
+  updateStepLabel();
+}
+
+function toggleAutoPlay(){
+  if(autoTimer){
+    clearInterval(autoTimer);autoTimer=null;
+    document.getElementById('btn-auto').textContent='▶▶ Авто';
+  } else {
+    document.getElementById('btn-auto').textContent='⏸ Пауза';
+    autoTimer=setInterval(()=>{
+      if(!curAlgo||stepIdx>=curAlgo.steps.length-1){
+        clearInterval(autoTimer);autoTimer=null;
+        document.getElementById('btn-auto').textContent='▶▶ Авто';
+        return;
+      }
+      awaitingPredict=false;
+      stepIdx++;
+      const step=curAlgo.steps[stepIdx];
+      vars=step.action({...vars});
+      traceLog.push({vars:{...vars},desc:step.desc});
+      if(step.output) document.getElementById('trace-output').textContent=step.output;
+      highlightNode(step.node);
+      renderTraceTable();
+      updateStepLabel();
+    },900);
+  }
+}
+
+function togglePredictMode(){
+  predictMode=document.getElementById('predict-toggle').checked;
+}
+
+function checkPredict(){
+  const input=document.getElementById('predict-input');
+  const expected=input.dataset.expected;
+  const val=input.value.trim();
+  const fb=document.getElementById('predict-feedback');
+  if(val===expected){
+    fb.textContent='✓ Верно! Переходим к следующему шагу.';
+    fb.className='predict-feedback ok';
+    awaitingPredict=false;
+    setTimeout(()=>{nextStep();},600);
+  } else {
+    fb.textContent=`✗ Неверно. Правильный ответ: ${expected}`;
+    fb.className='predict-feedback wrong';
+    awaitingPredict=false;
+    setTimeout(()=>{
+      document.getElementById('predict-box').classList.remove('show');
+      nextStep();
+    },1500);
+  }
+}
+
+// ===== EXERCISES =====
+const exercises=[
+  {
+    id:'ex1',
+    title:'Упражнение 1: Трассировка цикла',
+    code:'S := 0\nДЛЯ i ОТ 1 ДО 4 ВЫПОЛНЯТЬ:\n  S := S + i * i\nКОНЕЦ ЦИКЛА\nВЫВЕСТИ S',
+    vars:['i','S'],
+    rows:[
+      {i:'—',S:'0'},{i:'1',S:'1'},{i:'2',S:'5'},{i:'3',S:'14'},{i:'4',S:'30'}
+    ],
+    answer:'S = 30',
+    hint:'i²: 1+4+9+16=30'
+  },
+  {
+    id:'ex2',
+    title:'Упражнение 2: Ветвление',
+    code:'ВВЕСТИ x\nЕСЛИ x mod 2 = 0 ТО\n  y := x / 2\nИНАЧЕ\n  y := 3 * x + 1\nКОНЕЦ ЕСЛИ\nВЫВЕСТИ y',
+    vars:['x','y'],
+    rows:[
+      {x:'7',y:'?'},{x:'10',y:'?'}
+    ],
+    answer:'x=7: y=22; x=10: y=5',
+    hint:'7 нечётное → 3×7+1=22; 10 чётное → 10/2=5'
+  },
+  {
+    id:'ex3',
+    title:'Упражнение 3: Цикл «пока»',
+    code:'n := 128\nk := 0\nПОКА n > 1 ВЫПОЛНЯТЬ:\n  n := n div 2\n  k := k + 1\nКОНЕЦ ЦИКЛА\nВЫВЕСТИ k',
+    vars:['n','k'],
+    rows:[
+      {n:'128',k:'0'},{n:'64',k:'1'},{n:'32',k:'2'},{n:'16',k:'3'},
+      {n:'8',k:'4'},{n:'4',k:'5'},{n:'2',k:'6'},{n:'1',k:'7'}
+    ],
+    answer:'k = 7',
+    hint:'128 = 2⁷, делим 7 раз пока n > 1'
+  }
+];
+
+function initPractice(){
+  loadAlgo();
+  renderExercises();
+}
+
+function renderExercises(){
+  const c=document.getElementById('exercises-container');
+  if(c.innerHTML!=='') return;
+  c.innerHTML=exercises.map(ex=>`
+    <div class="card" style="margin-bottom:1rem;">
+      <div class="card-title" style="font-size:1rem;">${ex.title}</div>
+      <div class="code-block mb2">${ex.code.replace(/\n/g,'<br>')}</div>
+      <div style="font-size:0.88rem;color:var(--text2);margin-bottom:0.5rem;">Таблица трассировки:</div>
+      <div style="overflow-x:auto;">
+      <table style="border-collapse:collapse;font-size:0.85rem;margin-bottom:1rem;">
+        <tr>${ex.vars.map(v=>`<th style="background:var(--accent);color:#fff;padding:0.4rem 0.8rem;">${v}</th>`).join('')}</tr>
+        ${ex.rows.map(r=>`<tr>${ex.vars.map(v=>`<td style="padding:0.4rem 0.8rem;border-bottom:1px solid var(--border);">${r[v]||'?'}</td>`).join('')}</tr>`).join('')}
+      </table>
+      </div>
+      <div style="display:flex;gap:0.6rem;align-items:center;flex-wrap:wrap;">
+        <button class="btn btn-secondary btn-sm" onclick="toggleExAnswer('${ex.id}')">👁 Показать ответ</button>
+        <span style="font-size:0.8rem;color:var(--text3);">Подсказка: ${ex.hint}</span>
+      </div>
+      <div id="ans-${ex.id}" style="display:none;margin-top:0.6rem;">
+        <div class="info-box success"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 11.08V12a10 10 0 11-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/></svg><div><strong>Ответ:</strong> ${ex.answer}</div></div>
+      </div>
+    </div>
+  `).join('');
+}
+
+function toggleExAnswer(id){
+  const el=document.getElementById('ans-'+id);
+  el.style.display=el.style.display==='none'?'block':'none';
+}
+
+// ===== TEST ENGINE =====
+const questions=[
+  {
+    id:1,type:'mc',topic:'Свойства алгоритма',
+    text:'Какое свойство алгоритма нарушено, если алгоритм не завершается и продолжает выполняться бесконечно?',
+    options:['Дискретность','Определённость','Результативность (конечность)','Массовость'],
+    correct:2,
+    code:null,
+    explanation:'Результативность (конечность) означает, что алгоритм должен завершаться за конечное число шагов. Бесконечный цикл нарушает именно это свойство. Дискретность — это разбивка на шаги, определённость — однозначность команд, массовость — применимость к классу задач.'
+  },
+  {
+    id:2,type:'mc',topic:'Виды алгоритмов',
+    text:'Алгоритм, в котором все шаги выполняются строго один за другим без пропусков и повторений, называется:',
+    options:['Циклическим','Линейным','Разветвляющимся','Рекурсивным'],
+    correct:1,
+    code:null,
+    explanation:'Линейный алгоритм — это алгоритм, в котором команды выполняются последовательно, одна за другой. В блок-схеме линейного алгоритма нет ромбов (условий) и нет возвратных стрелок.'
+  },
+  {
+    id:3,type:'num',topic:'Трассировка цикла',
+    text:'Определите значение переменной S после выполнения алгоритма (введите число):',
+    code:'S := 0\nДЛЯ i ОТ 1 ДО 5 ВЫПОЛНЯТЬ:\n  S := S + i\nКОНЕЦ ЦИКЛА',
+    correct:'15',
+    explanation:'Трассировка: i=1→S=1, i=2→S=3, i=3→S=6, i=4→S=10, i=5→S=15. Это сумма 1+2+3+4+5=15. Также по формуле: n(n+1)/2 = 5×6/2 = 15.',
+    steps:['i=1: S = 0+1 = 1','i=2: S = 1+2 = 3','i=3: S = 3+3 = 6','i=4: S = 6+4 = 10','i=5: S = 10+5 = 15','Ответ: S = 15']
+  },
+  {
+    id:4,type:'mc',topic:'Элементы блок-схем',
+    text:'Какая фигура используется для обозначения условия (ветвления) в блок-схеме?',
+    options:['Прямоугольник','Параллелограмм','Овал','Ромб'],
+    correct:3,
+    code:null,
+    explanation:'Ромб (◇) — это стандартный символ для обозначения условия (решения) в блок-схеме. Из ромба выходят ДВЕ стрелки: «Да» и «Нет». Прямоугольник — действие, параллелограмм — ввод/вывод, овал — начало/конец.'
+  },
+  {
+    id:5,type:'num',topic:'Трассировка цикла',
+    text:'Чему равно значение переменной k после выполнения алгоритма?',
+    code:'k := 0\nДЛЯ i ОТ 1 ДО 10 ВЫПОЛНЯТЬ:\n  ЕСЛИ i mod 3 = 0 ТО\n    k := k + 1\n  КОНЕЦ ЕСЛИ\nКОНЕЦ ЦИКЛА',
+    correct:'3',
+    explanation:'Нужно найти числа от 1 до 10, кратные 3: 3, 6, 9 — их три. Поэтому k=3.',
+    steps:['i=1: 1 mod 3=1 ≠ 0, k=0','i=2: 2 mod 3=2 ≠ 0, k=0','i=3: 3 mod 3=0, k=1','i=4..5: не кратные 3, k=1','i=6: 6 mod 3=0, k=2','i=7..8: не кратные 3, k=2','i=9: 9 mod 3=0, k=3','i=10: 10 mod 3=1, k=3','Ответ: k=3']
+  },
+  {
+    id:6,type:'mc',topic:'Свойства алгоритма',
+    text:'Свойство алгоритма «определённость» означает:',
+    options:[
+      'Алгоритм состоит из конечного числа шагов',
+      'Каждая команда однозначно понятна исполнителю и не допускает двойного толкования',
+      'Алгоритм применим к целому классу однотипных задач',
+      'Выполнение алгоритма завершается за конечное число шагов'
+    ],
+    correct:1,
+    code:null,
+    explanation:'Определённость (детерминированность) — каждая команда алгоритма должна быть точной и однозначной. Пример нарушения: «нагрейте немного» — «немного» неоднозначно. Пункт 0 — частично конечность, пункт 2 — массовость, пункт 3 — результативность/конечность.'
+  },
+  {
+    id:7,type:'num',topic:'Трассировка ветвления',
+    text:'Чему равно значение переменной max после выполнения алгоритма (a=12, b=7, c=19)?',
+    code:'ВВЕСТИ a, b, c (a=12, b=7, c=19)\nЕСЛИ a > b ТО\n  max := a\nИНАЧЕ\n  max := b\nКОНЕЦ ЕСЛИ\nЕСЛИ c > max ТО\n  max := c\nКОНЕЦ ЕСЛИ\nВЫВЕСТИ max',
+    correct:'19',
+    explanation:'Шаг 1: a=12 > b=7 → Да, max := a = 12. Шаг 2: c=19 > max=12 → Да, max := c = 19. Ответ: max = 19.',
+    steps:['a=12, b=7, c=19','Условие 1: 12 > 7 → Да → max := 12','Условие 2: 19 > 12 → Да → max := 19','Ответ: max = 19']
+  },
+  {
+    id:8,type:'mc',topic:'Элементы блок-схем',
+    text:'Какая фигура используется для операций ВВОДА и ВЫВОДА данных в блок-схеме?',
+    options:['Прямоугольник','Ромб','Параллелограмм','Овал (терминатор)'],
+    correct:2,
+    code:null,
+    explanation:'Параллелограмм (▱) — стандартный символ ввода/вывода данных. Он используется для команд «Ввести» (ввод с клавиатуры) и «Вывести» (вывод на экран). Прямоугольник — обработка, ромб — условие, овал — начало/конец.'
+  },
+  {
+    id:9,type:'num',topic:'Трассировка цикла',
+    text:'Чему равно произведение P после выполнения данного алгоритма?',
+    code:'P := 1\nДЛЯ i ОТ 1 ДО 4 ВЫПОЛНЯТЬ:\n  P := P * (i + 1)\nКОНЕЦ ЦИКЛА',
+    correct:'120',
+    explanation:'i=1: P=1×2=2; i=2: P=2×3=6; i=3: P=6×4=24; i=4: P=24×5=120. Это 2×3×4×5=120.',
+    steps:['i=1: P = 1×(1+1) = 1×2 = 2','i=2: P = 2×(2+1) = 2×3 = 6','i=3: P = 6×(3+1) = 6×4 = 24','i=4: P = 24×(4+1) = 24×5 = 120','Ответ: P = 120']
+  },
+  {
+    id:10,type:'mc',topic:'Виды алгоритмов',
+    text:'В алгоритме использован оператор «ПОКА n > 1: n := n div 2». Какой тип цикла здесь применяется?',
+    options:['Цикл со счётчиком (параметрический цикл)','Цикл с условием (цикл «пока»)','Цикл с постусловием','Линейная последовательность'],
+    correct:1,
+    code:null,
+    explanation:'Цикл «ПОКА (условие) ВЫПОЛНЯТЬ» — это цикл с условием (цикл «пока»). Он продолжается, пока условие истинно. Количество повторений заранее неизвестно — зависит от значения n. Цикл со счётчиком имеет форму «ДЛЯ i ОТ ... ДО ...».'
+  },
+  {
+    id:11,type:'num',topic:'Трассировка цикла',
+    text:'Сколько раз выполнится тело цикла?',
+    code:'i := 1\nПОКА i * i < 50 ВЫПОЛНЯТЬ:\n  i := i + 1\nКОНЕЦ ЦИКЛА',
+    correct:'6',
+    explanation:'Проверяем i²<50: i=1→1<50✓, i=2→4<50✓, i=3→9<50✓, i=4→16<50✓, i=5→25<50✓, i=6→36<50✓. После выполнения тела цикла i=7: 49<50 ✓ выполняется, i=8: 64<50 ✗. Тело цикла выполняется пока условие перед входом истинно: i=1,2,3,4,5,6,7 — 7 раз. Подождите: i=1 вход, тело→i=2; условие 4<50 вход, тело→i=3; 9<50→i=4; 16<50→i=5; 25<50→i=6; 36<50→i=7; 49<50→i=8; 64≥50 выход. Итого тело выполнялось 7 раз.',
+    steps:['Начало: i=1','Вход: i²=1<50 ✓ → тело → i=2 (1 раз)','i²=4<50 ✓ → i=3 (2)','i²=9<50 ✓ → i=4 (3)','i²=16<50 ✓ → i=5 (4)','i²=25<50 ✓ → i=6 (5)','i²=36<50 ✓ → i=7 (6)','i²=49<50 ✓ → i=8 (7)','i²=64 ≥ 50 ✗ → Выход','Тело выполнилось 7 раз'],
+    correct:'7'
+  },
+  {
+    id:12,type:'mc',topic:'Свойства алгоритма',
+    text:'Свойство «массовость» алгоритма означает:',
+    options:[
+      'Алгоритм работает только для одного конкретного набора входных данных',
+      'Алгоритм применим к целому классу однотипных задач с различными допустимыми исходными данными',
+      'Алгоритм состоит из большого числа шагов',
+      'Алгоритм выполняется несколькими исполнителями одновременно'
+    ],
+    correct:1,
+    code:null,
+    explanation:'Массовость означает, что алгоритм решает не одну конкретную задачу, а класс задач. Например, алгоритм решения квадратного уравнения работает для любых a, b, c, а не только для конкретного уравнения x²-5x+6=0.'
+  },
+  {
+    id:13,type:'num',topic:'Трассировка блок-схемы',
+    text:'Что выведет данный алгоритм при вводе n = 36?',
+    code:'ВВЕСТИ n (n = 36)\na := n\nb := 1\nПОКА a ≠ b ВЫПОЛНЯТЬ:\n  ЕСЛИ a > b ТО\n    a := a - b\n  ИНАЧЕ\n    b := b - a\n  КОНЕЦ ЕСЛИ\nКОНЕЦ ЦИКЛА\nВЫВЕСТИ a',
+    correct:'1',
+    explanation:'Это алгоритм Евклида (вычитанием). При n=36: a=36,b=1. a>b всегда→a уменьшается до 1. Результат: НОД(36,1)=1.',
+    steps:['a=36, b=1','a>b: a=35, b=1','a>b: a=34, b=1','... (продолжается)','a=2, b=1: a>b → a=1','a=1=b → выход','Вывод: a=1']
+  },
+  {
+    id:14,type:'mc',topic:'Элементы блок-схем',
+    text:'Как обозначается начало и конец алгоритма в блок-схеме?',
+    options:['Прямоугольником с закруглёнными углами','Параллелограммом','Ромбом','Овалом (эллипсом)'],
+    correct:3,
+    code:null,
+    explanation:'Начало и конец алгоритма обозначаются овалом (эллипсом) — его называют «терминатором». Внутри пишут «Начало» или «Конец». Это единственные блоки, из которых выходит или в которые входит только одна стрелка.'
+  },
+  {
+    id:15,type:'num',topic:'Трассировка цикла',
+    text:'Чему равно значение переменной S после выполнения алгоритма?',
+    code:'S := 0\ni := 10\nПОКА i > 0 ВЫПОЛНЯТЬ:\n  ЕСЛИ i mod 2 = 1 ТО\n    S := S + i\n  КОНЕЦ ЕСЛИ\n  i := i - 1\nКОНЕЦ ЦИКЛА',
+    correct:'25',
+    explanation:'Складываем нечётные числа от 1 до 10: 1+3+5+7+9=25.',
+    steps:['i=10: 10 mod 2=0 → не прибавляем; i=9','i=9: 9 mod 2=1 → S=9; i=8','i=8: чётное; i=7','i=7: S=9+7=16; i=6','i=6: чётное; i=5','i=5: S=16+5=21; i=4','i=4: чётное; i=3','i=3: S=21+3=24; i=2','i=2: чётное; i=1','i=1: S=24+1=25; i=0','i=0: 0>0 ложь → выход','Ответ: S=25']
+  }
+];
+
+let testQuestions=[], currentQ=0, score=0, userAnswers=[], mistakeIndices=[];
+
+function startTest(questionList){
+  testQuestions=questionList||[...questions];
+  currentQ=0; score=0; userAnswers=new Array(testQuestions.length).fill(null);
+  document.getElementById('test-start-screen').style.display='none';
+  document.getElementById('test-result-screen').style.display='none';
+  document.getElementById('test-question-screen').style.display='block';
+  renderQuestion();
+}
+
+function retryMistakes(){
+  const missed=mistakeIndices.map(i=>questions[i]);
+  if(missed.length===0) return;
+  startTest(missed);
+}
+
+function renderQuestion(){
+  const q=testQuestions[currentQ];
+  const total=testQuestions.length;
+  document.getElementById('q-counter').textContent=`Вопрос ${currentQ+1} / ${total}`;
+  document.getElementById('q-score-live').textContent=`✓ ${score} / ${currentQ} баллов`;
+  document.getElementById('test-progress').style.width=`${(currentQ/total)*100}%`;
+  document.getElementById('q-text').textContent=`${currentQ+1}. ${q.text}`;
+  
+  const codeBlock=document.getElementById('q-code-block');
+  if(q.code){codeBlock.style.display='block';codeBlock.innerHTML=q.code.replace(/\n/g,'<br>');}
+  else codeBlock.style.display='none';
+
+  document.getElementById('q-explanation').className='explanation-box';
+  document.getElementById('q-explanation').innerHTML='';
+  document.getElementById('btn-submit').style.display='inline-flex';
+  document.getElementById('btn-next-q').style.display='none';
+
+  const area=document.getElementById('q-answer-area');
+  if(q.type==='mc'){
+    area.innerHTML=`<div class="q-options">${q.options.map((opt,i)=>`
+      <label class="q-option" id="opt-${i}">
+        <input type="radio" name="q-opt" value="${i}"/>
+        <span>${opt}</span>
+      </label>`).join('')}</div>`;
+  } else {
+    area.innerHTML=`<div style="display:flex;align-items:center;gap:0.6rem;flex-wrap:wrap;">
+      <label style="font-size:0.9rem;font-weight:600;">Ваш ответ:</label>
+      <input type="number" class="q-num-input" id="num-answer" placeholder="Введите число..."/>
+    </div>`;
+  }
+}
+
+function submitAnswer(){
+  const q=testQuestions[currentQ];
+  let isCorrect=false, userAns=null;
+  
+  if(q.type==='mc'){
+    const sel=document.querySelector('input[name="q-opt"]:checked');
+    if(!sel){alert('Выберите ответ!');return;}
+    userAns=parseInt(sel.value);
+    isCorrect=(userAns===q.correct);
+    document.querySelectorAll('.q-option').forEach((el,i)=>{
+      el.style.pointerEvents='none';
+      if(i===q.correct) el.classList.add('correct');
+      else if(i===userAns&&!isCorrect) el.classList.add('wrong');
+    });
+  } else {
+    const inp=document.getElementById('num-answer');
+    if(!inp.value.trim()){alert('Введите ответ!');return;}
+    userAns=inp.value.trim();
+    isCorrect=(userAns===q.correct);
+    inp.disabled=true;
+    inp.classList.add(isCorrect?'correct':'wrong');
+  }
+
+  userAnswers[currentQ]=userAns;
+  if(isCorrect) score++;
+  
+  const expBox=document.getElementById('q-explanation');
+  expBox.className='explanation-box show';
+  const stepsList=q.steps?`<ul class="explanation-steps">${q.steps.map(s=>`<li>${s}</li>`).join('')}</ul>`:'';
+  expBox.innerHTML=`<strong>${isCorrect?'✅ Верно!':'❌ Неверно.'}</strong>
+    <div>${q.explanation}</div>${stepsList}`;
+  
+  document.getElementById('btn-submit').style.display='none';
+  document.getElementById('btn-next-q').style.display='inline-flex';
+  document.getElementById('q-score-live').textContent=`✓ ${score} / ${currentQ+1} баллов`;
+}
+
+function nextQuestion(){
+  if(currentQ<testQuestions.length-1){
+    currentQ++;
+    renderQuestion();
+  } else {
+    showResults();
+  }
+}
+
+function showResults(){
+  document.getElementById('test-question-screen').style.display='none';
+  document.getElementById('test-result-screen').style.display='block';
+  const total=testQuestions.length;
+  const pct=Math.round((score/total)*100);
+  document.getElementById('final-score').textContent=`${score}/${total}`;
+  let grade=''; 
+  if(pct>=90) grade='🏆 Отлично!';
+  else if(pct>=70) grade='👍 Хорошо';
+  else if(pct>=50) grade='📚 Удовлетворительно';
+  else grade='🔄 Нужно повторить';
+  document.getElementById('final-grade').textContent=grade;
+
+  mistakeIndices=[];
+  const reviewList=document.getElementById('review-list');
+  reviewList.innerHTML='';
+  testQuestions.forEach((q,i)=>{
+    const ok=userAnswers[i]===q.correct||(q.type==='num'&&String(userAnswers[i])===String(q.correct));
+    if(!ok) mistakeIndices.push(questions.findIndex(x=>x.id===q.id));
+    const div=document.createElement('div');
+    div.className='review-item '+(ok?'ok':'fail');
+    div.innerHTML=`<span class="review-icon">${ok?'✅':'❌'}</span>
+      <div><strong>Вопрос ${i+1}:</strong> ${q.text.substring(0,70)}... <span class="tag" style="margin-left:0.3rem;">${q.topic}</span></div>`;
+    reviewList.appendChild(div);
+  });
+
+  const topicRecs=document.getElementById('topic-recs');
+  if(mistakeIndices.length>0){
+    const failedTopics=[...new Set(mistakeIndices.map(i=>i>=0?questions[i].topic:'').filter(Boolean))];
+    document.getElementById('recs-list').innerHTML=failedTopics.map(t=>`<li>📌 ${t} — изучите раздел Теория и повторите упражнения</li>`).join('');
+    topicRecs.style.display='block';
+    document.getElementById('retry-mistakes-btn').style.display='inline-flex';
+  } else {
+    topicRecs.style.display='none';
+    document.getElementById('retry-mistakes-btn').style.display='none';
+  }
+}
+
+// ===== INIT =====
+document.addEventListener('DOMContentLoaded',()=>{
+  loadAlgo();
+  // Fix tab-content initial state
+  document.querySelectorAll('.tab-content').forEach(c=>{
+    if(!c.classList.contains('active'))c.style.display='none';
+  });
+  // Fix linear tab display
+  document.getElementById('fc-linear').style.display='flex';
+});
+</script>
+</body>
+</html>
